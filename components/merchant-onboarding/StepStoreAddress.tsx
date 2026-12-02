@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { MapPin, Loader2, Navigation, Clock, CheckCircle2, Phone, Truck } from 'lucide-react';
+import { MapPin, Loader2, Navigation, Clock, CheckCircle2, Phone, Truck, Home } from 'lucide-react';
+import { isHomeCollection } from '../../utils/homeCollection';
 import { StoreLocation } from '../../types';
 import { locationsearchService } from '../../services/locationsearchService';
 import { addCampaignService } from '../../services/addCampaignService';
@@ -624,10 +625,15 @@ export const StepStoreAddress: React.FC<StepStoreAddressProps> = ({
           )}
         </div>
 
-        {/* Delivery Option (optional) */}
+        {/* Delivery Option (optional) — diagnostic centres: Home Collection */}
+        {(() => {
+        const hc = isHomeCollection(store.store_category);
+        const dk = hc ? 'ob_addr_hc' : 'ob_addr_delivery';
+        const SvcIcon = hc ? Home : Truck;
+        return (
         <div>
           <label className={`${labelClass} flex items-center gap-2`}>
-            <Truck className="w-3.5 h-3.5" /> {t('ob_addr_delivery')}
+            <SvcIcon className="w-3.5 h-3.5" /> {t(dk)}
             <span className={`text-[10px] font-normal ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{t('ob_addr_optional')}</span>
           </label>
           <label className={`flex items-center gap-2 mb-3 cursor-pointer ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
@@ -640,12 +646,12 @@ export const StepStoreAddress: React.FC<StepStoreAddressProps> = ({
               }}
               className="w-4 h-4 rounded accent-slate-900"
             />
-            <span className="text-sm">{t('ob_addr_delivery_check')}</span>
+            <span className="text-sm">{t(`${dk}_check`)}</span>
           </label>
           {store.delivers && (
             <div>
               <label className={labelClass}>
-                {t('ob_addr_delivery_range')}
+                {t(`${dk}_range`)}
                 <span className={`ml-1.5 text-[10px] font-normal ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{t('ob_addr_optional')}</span>
               </label>
               <select
@@ -667,20 +673,22 @@ export const StepStoreAddress: React.FC<StepStoreAddressProps> = ({
                 <div className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 ${
                   isDark ? 'bg-emerald-500/15' : 'bg-emerald-100'
                 }`}>
-                  <Truck className={`w-4 h-4 ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`} />
+                  <SvcIcon className={`w-4 h-4 ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className={`text-xs font-semibold ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`}>
-                    {t('ob_addr_delivery_badge')}
+                    {t(`${dk}_badge`)}
                   </p>
                   <p className={`text-[10px] mt-0.5 leading-snug ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                    {t('ob_addr_delivery_note')}
+                    {t(`${dk}_note`)}
                   </p>
                 </div>
               </div>
             </div>
           )}
         </div>
+        );
+        })()}
 
         {/* GPS */}
         <div className="flex items-center gap-3">

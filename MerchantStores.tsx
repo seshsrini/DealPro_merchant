@@ -4,6 +4,7 @@ import {
   ArrowLeft, MapPin, Plus, Edit2, X, Loader2, CheckCircle2,
   Clock, Navigation, ChevronDown, Store, Trash2, AlertTriangle, Phone, Truck, MessageCircle,
 } from 'lucide-react';
+import { serviceWording } from './utils/homeCollection';
 import { WhatsAppConsentModal } from './components/WhatsAppConsentModal';
 import { AppView, MerchantStore, User } from './types';
 import { merchantService } from './services/merchantService';
@@ -748,12 +749,12 @@ export const MerchantStores: React.FC<Props> = ({ user, setView, theme, forceAdd
                     </div>
                   )}
                   <div className="flex items-center gap-2">
-                    <Truck className={`w-3.5 h-3.5 shrink-0 ${store.delivers ? (isDark ? 'text-emerald-400' : 'text-emerald-600') : (isDark ? 'text-slate-300' : 'text-slate-900')}`} />
+                    {(() => { const sw = serviceWording(store.store_category); return (<>
+                    <sw.Icon className={`w-3.5 h-3.5 shrink-0 ${store.delivers ? (isDark ? 'text-emerald-400' : 'text-emerald-600') : (isDark ? 'text-slate-300' : 'text-slate-900')}`} />
                     <span className={`text-xs ${store.delivers ? (isDark ? 'text-emerald-400' : 'text-emerald-600') : (isDark ? 'text-slate-300' : 'text-slate-900')}`}>
-                      {store.delivers
-                        ? `Delivers${store.delivery_radius_km ? (store.delivery_radius_km >= 10 ? ' anywhere within city' : ` within ${store.delivery_radius_km} km`) : ''}`
-                        : 'In-store only'}
+                      {store.delivers ? sw.listLabel(store.delivery_radius_km) : 'In-store only'}
                     </span>
+                    </>); })()}
                   </div>
                 </div>
               </div>
@@ -964,10 +965,13 @@ export const MerchantStores: React.FC<Props> = ({ user, setView, theme, forceAdd
                   )}
                 </div>
 
-                {/* Delivery Option */}
+                {/* Delivery Option — diagnostic centres: Home Collection */}
+                {(() => {
+                const sw = serviceWording(form.store_category);
+                return (
                 <div>
                   <label className={`${labelClass} flex items-center gap-2`}>
-                    <Truck className="w-3.5 h-3.5" /> Delivery
+                    <sw.Icon className="w-3.5 h-3.5" /> {sw.title}
                   </label>
                   <label className={`flex items-center gap-2 mb-3 cursor-pointer ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
                     <input
@@ -978,11 +982,11 @@ export const MerchantStores: React.FC<Props> = ({ user, setView, theme, forceAdd
                       }}
                       className="w-4 h-4 rounded accent-slate-900"
                     />
-                    <span className="text-sm">We deliver to customers</span>
+                    <span className="text-sm">{sw.check}</span>
                   </label>
                   {form.delivers && (
                     <div>
-                      <label className={labelClass}>Delivery Range</label>
+                      <label className={labelClass}>{sw.range}</label>
                       <select
                         value={form.delivery_radius_km ?? ''}
                         onChange={(e) => setForm(f => ({ ...f, delivery_radius_km: e.target.value ? Number(e.target.value) : null }))}
@@ -1002,20 +1006,22 @@ export const MerchantStores: React.FC<Props> = ({ user, setView, theme, forceAdd
                         <div className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 ${
                           isDark ? 'bg-emerald-500/15' : 'bg-emerald-100'
                         }`}>
-                          <Truck className={`w-4 h-4 ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`} />
+                          <sw.Icon className={`w-4 h-4 ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`} />
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className={`text-xs font-semibold ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`}>
-                            Customers will see "Delivery available" on your deals
+                            {sw.badge}
                           </p>
                           <p className={`text-[10px] mt-0.5 leading-snug ${isDark ? 'text-slate-300' : 'text-slate-900'}`}>
-                            Delivered by you or your delivery partner; DealFynd is not liable.
+                            {sw.note}
                           </p>
                         </div>
                       </div>
                     </div>
                   )}
                 </div>
+                );
+                })()}
 
                 {/* Pincode */}
                 <div>

@@ -9,6 +9,7 @@ import { LocationMap } from './components/LocationMap';
 import { useTranslation } from './contexts/LanguageContext';
 import { dealdetailsService } from './services/dealdetailsService';
 import { sanitizeHtml } from './utils/sanitizeHtml';
+import { serviceWording } from './utils/homeCollection';
 import { redeemNowservice } from './services/redeemNowservice';
 import { pinnedDealsService } from './services/pinnedDealsService';
 import {
@@ -62,6 +63,7 @@ export const CampaignDetails: React.FC<CampaignDetailsProps> = ({
   const delivers = (deal as any).delivers ?? storeDetails.delivers ?? false;
   const deliveryRadiusKm =
     (deal as any).delivery_radius_km ?? storeDetails.delivery_radius_km ?? null;
+  const sw = serviceWording((deal as any).store_category ?? storeDetails.store_category);
 
   const [showAlreadyClaimedPopup, setShowAlreadyClaimedPopup] = useState(false);
   const [isPinned, setIsPinned] = useState(false);
@@ -230,18 +232,18 @@ export const CampaignDetails: React.FC<CampaignDetailsProps> = ({
                     <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
                       isDark ? 'bg-emerald-500/15' : 'bg-emerald-100'
                     }`}>
-                      <Truck className={`w-5 h-5 ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`} />
+                      <sw.Icon className={`w-5 h-5 ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`} />
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className={`text-sm font-semibold ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`}>
                         {deliveryRadiusKm
                           ? deliveryRadiusKm >= 10
-                            ? 'City-wide delivery available'
-                            : `Delivery available within ${deliveryRadiusKm} km`
-                          : 'Delivery available — contact store'}
+                            ? sw.citywide
+                            : sw.withinKm(deliveryRadiusKm)
+                          : sw.contactStore}
                       </p>
                       <p className={`text-[11px] mt-0.5 leading-snug ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                        Delivered by the merchant or their partner; DealFynd is not liable.
+                        {sw.disclaimer}
                       </p>
                     </div>
                   </div>

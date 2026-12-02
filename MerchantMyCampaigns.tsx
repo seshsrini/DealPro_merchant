@@ -44,6 +44,7 @@ import { renderPosterMiniMock } from './components/PosterMiniMock';
 import { DealsLoader } from './components/DealsLoader';
 import { CustomerReviews } from './components/CustomerReviews';
 import { pickBadgeCornerForImage, BadgeCorner } from './utils/badgeCornerForImage';
+import { serviceWording } from './utils/homeCollection';
 
 const EDIT_WINDOW_MS = 2 * 60 * 60 * 1000; // 2 hours in milliseconds
 
@@ -836,8 +837,10 @@ export const MerchantMyCampaigns: React.FC<MerchantMyCampaignsProps> = ({
             delivery_radius_km: (selectedDeal as any).delivery_radius_km ?? dealStore.delivery_radius_km ?? null,
             storePhone: (selectedDeal as any).storePhone ?? dealStore.store_phone ?? null,
             storePhoneAlt: (selectedDeal as any).storePhoneAlt ?? dealStore.store_phone_alt ?? null,
+            store_category: dealStore.store_category ?? null,
           } : {}),
         } as Deal;
+        const sw = serviceWording((deal as any).store_category);
         const allMedia: { url: string; isVideo: boolean }[] = [];
         const mainImg = (deal as any).image_url || deal.thumbnail;
         if (mainImg) allMedia.push({ url: mainImg, isVideo: false });
@@ -977,18 +980,18 @@ export const MerchantMyCampaigns: React.FC<MerchantMyCampaignsProps> = ({
                   <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
                     isDark ? 'bg-emerald-500/15' : 'bg-emerald-100'
                   }`}>
-                    <Truck className={`w-5 h-5 ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`} />
+                    <sw.Icon className={`w-5 h-5 ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`} />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className={`text-sm font-semibold ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`}>
                       {(deal as any).delivery_radius_km
                         ? (deal as any).delivery_radius_km >= 10
-                          ? 'City-wide delivery available'
-                          : `Delivery available within ${(deal as any).delivery_radius_km} km`
-                        : 'Delivery available — contact store'}
+                          ? sw.citywide
+                          : sw.withinKm((deal as any).delivery_radius_km)
+                        : sw.contactStore}
                     </p>
                     <p className={`text-[11px] mt-0.5 leading-snug ${isDark ? 'text-slate-300' : 'text-slate-900'}`}>
-                      Delivered by the merchant or their partner; DealFynd is not liable.
+                      {sw.disclaimer}
                     </p>
                   </div>
                 </div>
