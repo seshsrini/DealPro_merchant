@@ -8,6 +8,7 @@ import { AuthStack } from './AuthStack';
 import { MemberJoin } from './memberJoin';
 import { MerchantStack } from './MerchantStack';
 import { LanguageProvider } from './contexts/LanguageContext';
+import { UpdateGate } from './components/UpdateGate';
 import { PermissionsProvider } from './contexts/PermissionsContext';
 import { LanguageSelection } from './components/LanguageSelection';
 import { LocationPermission } from './components/LocationPermission';
@@ -1158,6 +1159,7 @@ const App: React.FC = () => (
   <ErrorBoundary>
     <LanguageProvider>
       <AppContent />
+      <UpdateGate />
     </LanguageProvider>
   </ErrorBoundary>
 );

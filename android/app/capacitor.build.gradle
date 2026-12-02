@@ -16,6 +16,7 @@ dependencies {
     implementation project(':capacitor-geolocation')
     implementation project(':capacitor-preferences')
     implementation project(':capacitor-push-notifications')
+    implementation project(':capawesome-capacitor-app-update')
     implementation "androidx.print:print:1.0.0"
     implementation "androidx.annotation:annotation:1.7.1"
     implementation "com.android.billingclient:billing:8.3.0"
