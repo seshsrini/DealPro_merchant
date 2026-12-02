@@ -342,6 +342,7 @@ interface RazorpaySubscriptionEntity {
   plan_id?: string;
   current_start?: number;
   current_end?: number;
+  paid_count?: number;
   charge_at?: number;
   ended_at?: number | null;
   notes?: Record<string, string> | null;
@@ -510,14 +511,29 @@ Deno.serve(async (req: Request) => {
     }
   }
 
+  // Razorpay does NOT deliver events in order: on a new signup it often sends
+  // subscription.charged BEFORE authenticated/activated (all three within ~1s).
+  // Those later events used to reset the row to 'pending_activation', stranding a
+  // merchant who had already paid (DealProPROD, 2026-12-01). The subscription
+  // entity in every event carries Razorpay's current truth, so trust it: if the
+  // first cycle is already paid, the merchant is active whatever the event name.
+  const firstCyclePaid = subEntity.status === 'active' && Number(subEntity.paid_count ?? 0) > 0;
+  // authenticated/activated never demote an active row (enforced in writeSub too,
+  // atomically, in case a charged event is being written at the same moment).
+  let neverDemoteActive = false;
+
   switch (event.event) {
     case 'subscription.authenticated':
-      patch.status = 'pending_activation';
-      break;
     case 'subscription.activated':
-      // Auth complete — billing scheduled. Don't grant access yet; wait for
-      // subscription.charged.
-      patch.status = existingSub?.status === 'active' ? 'active' : 'pending_activation';
+      // Auth complete — billing scheduled. Grant access only once the first
+      // charge has gone through (subscription.charged, or paid_count above).
+      if (existingSub?.status === 'active' || firstCyclePaid) {
+        patch.status = 'active';
+        if (subEntity.current_end) patch.current_period_end = new Date(subEntity.current_end * 1000).toISOString();
+      } else {
+        patch.status = 'pending_activation';
+        neverDemoteActive = true;
+      }
       break;
     case 'subscription.charged': {
       patch.status = 'active';
@@ -576,7 +592,10 @@ Deno.serve(async (req: Request) => {
   // needs a plan_name (from the subscription notes or the charged plan).
   const writeSub = () => {
     if (existingSub) {
-      return supabase.from('merchant_subscriptions').update(patch).eq('razorpay_subscription_id', subEntity.id);
+      const q = supabase.from('merchant_subscriptions').update(patch).eq('razorpay_subscription_id', subEntity.id);
+      // A 'pending_activation' write must not overwrite a row that turned active
+      // after we read existingSub (a concurrent subscription.charged).
+      return neverDemoteActive ? q.neq('status', 'active') : q;
     }
     if (!patch.plan_name) {
       return Promise.resolve({ error: { message: `no plan_name for new subscription ${subEntity.id}` } });
