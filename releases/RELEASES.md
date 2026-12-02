@@ -20,6 +20,33 @@ timestamp. Both are therefore unique and monotonic per build.
 
 ---
 
+## 2026.12.02.1657 — versionCode 1796210841
+
+| | |
+|---|---|
+| File | `dealfynd-merchant-PROD-2026.12.02.1657-vc1796210841.aab` |
+| SHA-256 | `510e3d490a9d1233cd16387fb1d54fce7f01202510328785e389b71acfdc1321` |
+| Size | 22,289,792 bytes |
+| targetSdk / minSdk | 36 / 24 |
+| Signing key | `CN=DealPro` release key (jarsigner verified) |
+| Backend | PROD Supabase `trrinhrajmsnkjnwtncz` only |
+| Commit | `56efeb5` |
+| Play status | pending upload |
+
+First build on the new laptop (same release key, PROD settings from the old laptop).
+Everything in `2026.11.20.0757` plus:
+
+- **Diagnostic centres: Home Collection.** For a store in the "Diagnostics & Scan Center"
+  category, the delivery option reads "Home Collection" (home icon) on the add/edit store
+  form, the store list, the onboarding store step (all 9 languages) and the deal previews.
+
+Play "What's new":
+
+```
+• Diagnostic centres: the delivery option is now called "Home Collection" when you add or edit a store, and your deals show "Home collection available" to customers.
+• Small fixes and improvements.
+```
+
 ## 2026.11.20.0757 — versionCode 1795179426
 
 | | |
