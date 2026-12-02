@@ -20,21 +20,29 @@ timestamp. Both are therefore unique and monotonic per build.
 
 ---
 
-## 2026.12.02.1657 — versionCode 1796210841
+## 2026.12.02.1714 — versionCode 1796211887
 
 | | |
 |---|---|
-| File | `dealfynd-merchant-PROD-2026.12.02.1657-vc1796210841.aab` |
-| SHA-256 | `510e3d490a9d1233cd16387fb1d54fce7f01202510328785e389b71acfdc1321` |
-| Size | 22,289,792 bytes |
+| File | `dealfynd-merchant-PROD-2026.12.02.1714-vc1796211887.aab` |
+| SHA-256 | `fe598456edbfb404622f14d76f3244607d958ffbfb85094ce252b917aa526727` |
+| Size | 22,316,598 bytes |
 | targetSdk / minSdk | 36 / 24 |
 | Signing key | `CN=DealPro` release key (jarsigner verified) |
 | Backend | PROD Supabase `trrinhrajmsnkjnwtncz` only |
-| Commit | `56efeb5` |
+| Commit | `01b6674` |
 | Play status | pending upload |
 
 First build on the new laptop (same release key, PROD settings from the old laptop).
-Everything in `2026.11.20.0757` plus:
+Replaces `2026.12.02.1657` (vc1796210841, built earlier the same day without the update
+check; never uploaded, bundle deleted). Everything in `2026.11.20.0757` plus:
+
+- **Force / suggest updates.** On start-up and on return to the app it reads
+  `public.app_versions` (row `merchant`): below `min_version_code` a blocking "Update
+  required" screen, below `latest_version_code` a dismissible "Update available" prompt.
+  "Update now" uses Google Play's in-app update screen. Both values are 0 (off) until
+  raised; see `supabase/migrations/app_versions_force_update.sql`. Users on earlier
+  versions don't have this check, so it takes effect from this release onwards.
 
 - **Diagnostic centres: Home Collection.** For a store in the "Diagnostics & Scan Center"
   category, the delivery option reads "Home Collection" (home icon) on the add/edit store
