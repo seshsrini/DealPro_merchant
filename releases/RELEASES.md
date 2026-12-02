@@ -58,7 +58,7 @@ Play "What's new":
 | Signing key | `CN=DealPro` release key (jarsigner verified) |
 | Backend | PROD Supabase `trrinhrajmsnkjnwtncz` only |
 | Commit | `1e5d971` |
-| Play status | pending upload |
+| Play status | **live in production** — uploaded 2026-11-20, full rollout 2026-11-20 (Play Console, checked 2026-12-02) |
 
 Same app as `2026.11.20.0744`, plus one manifest fix: `android.hardware.screen.portrait` is declared
 `required="false"`. The app is locked to portrait, which made Play treat portrait screens as
@@ -76,7 +76,7 @@ declarations are restricting your app's availability"). The app still opens in p
 | Signing key | `CN=DealPro` release key (jarsigner verified) |
 | Backend | PROD Supabase `trrinhrajmsnkjnwtncz` only |
 | Commit | `ca367b8` |
-| Play status | pending upload |
+| Play status | never uploaded |
 
 Everything in `2026.11.13.1754` plus:
 
@@ -102,7 +102,7 @@ Everything in `2026.11.13.1754` plus:
 | Signing key | `CN=DealPro, OU=Mobile, O=DealPro, C=IN` (alias `dealpro-merchant`), SHA1 `32:7F:5C:…:FD:F5` |
 | Backend | PROD Supabase `trrinhrajmsnkjnwtncz` |
 | Commit | `e0fdf24` |
-| Play status | pending upload |
+| Play status | uploaded 2026-11-13; inactive since 2026.11.20.0757 replaced it |
 
 Replaces build `2026.11.13.0829` (vc1794576542), which was never uploaded: same changes
 minus the catalogue.
@@ -146,7 +146,7 @@ Everything in `2026.10.31.1611` plus:
 | Size | 22,274,709 bytes |
 | targetSdk / minSdk | 36 / 24 |
 | Commit | `67d02c7` |
-| Play status | pending upload |
+| Play status | uploaded 2026-11-01; inactive |
 
 Everything in `2026.10.27.2050` plus:
 
@@ -168,7 +168,7 @@ Everything in `2026.10.27.2050` plus:
 | Signing key | `CN=DealPro…` (alias `dealpro-merchant`), SHA1 `32:7F:5C:…:FD:F5` |
 | targetSdk / minSdk | 36 / 24 |
 | Commit | `0b0cbf4` |
-| Play status | approved — live in production (confirmed by owner; approval date not recorded) |
+| Play status | was live in production; uploaded 2026-10-28; inactive since a later release replaced it |
 
 Everything in `2026.10.27.0851` plus:
 
@@ -188,7 +188,7 @@ Everything in `2026.10.27.0851` plus:
 | Signing key | `CN=DealPro, OU=Mobile, O=DealPro, C=IN` (alias `dealpro-merchant`), SHA1 `32:7F:5C:…:FD:F5` |
 | targetSdk / minSdk | 36 / 24 |
 | Commit | `7b86e12` |
-| Play status | pending upload |
+| Play status | uploaded 2026-10-27; inactive |
 
 Everything in `2026.10.26.2123` plus:
 
@@ -213,7 +213,7 @@ Everything in `2026.10.26.2123` plus:
 | Signing key | `CN=DealPro, OU=Mobile, O=DealPro, C=IN` (alias `dealpro-merchant`) |
 | targetSdk / minSdk | 36 / 24 |
 | Commit | `960a6e1` |
-| Play status | submitted 2026-10-26 (replace with 2026.10.27.0851) |
+| Play status | internal testing — available to internal testers since 2026-10-26 |
 
 Everything in `2026.10.26.0818` plus:
 
