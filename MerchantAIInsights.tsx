@@ -572,7 +572,7 @@ export const MerchantAIInsights: React.FC<MerchantAIInsightsProps> = ({ user, th
             <Users className={`w-12 h-12 mx-auto mb-3 ${isDark ? 'text-cyan-500/30' : 'text-cyan-300'}`} />
             <p className={`text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{segmentation?.topInsights[0] || 'No customer data yet'}</p>
             <p className={`text-xs mt-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
-              {segmentation?.recommendations[0] || 'Create campaigns to start gathering customer insights'}
+              {segmentation?.recommendations[0] || 'Create deals to start gathering customer insights'}
             </p>
           </div>
         ) : null}
@@ -758,7 +758,7 @@ export const MerchantAIInsights: React.FC<MerchantAIInsightsProps> = ({ user, th
             <TrendingUp className={`w-12 h-12 mx-auto mb-3 ${isDark ? 'text-green-500/30' : 'text-green-300'}`} />
             <p className={`text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>No revenue data yet</p>
             <p className={`text-xs mt-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
-              Create campaigns and track redemptions to enable revenue forecasting
+              Create deals and track redemptions to enable revenue forecasting
             </p>
           </div>
         ) : null}

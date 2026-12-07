@@ -1117,7 +1117,7 @@ export const MerchantMyCampaigns: React.FC<MerchantMyCampaignsProps> = ({
                   )}
                   {deal.start_date && deal.end_date && (
                     <div>
-                      <p className={`text-xs font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-900'}`}>Campaign Period</p>
+                      <p className={`text-xs font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-900'}`}>Deal Period</p>
                       <p className={`text-sm ${isDark ? 'text-white' : 'text-slate-900'}`}>{formatDateUTC(deal.start_date)} — {formatDateUTC(deal.end_date)}</p>
                     </div>
                   )}
@@ -1132,7 +1132,7 @@ export const MerchantMyCampaigns: React.FC<MerchantMyCampaignsProps> = ({
               {/* Merchant-only: Campaign Performance */}
               <div className={`rounded-xl border p-4 mb-4 ${isDark ? 'border-slate-700 bg-slate-800/50' : 'border-slate-200 bg-slate-50'}`}>
                 <p className={`text-[10px] font-semibold uppercase tracking-wider mb-3 ${isDark ? 'text-slate-300' : 'text-slate-900'}`}>
-                  Campaign Performance
+                  Deal Performance
                 </p>
                 <div className="grid grid-cols-3 gap-2">
                   <div className="text-center">

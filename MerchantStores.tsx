@@ -673,7 +673,7 @@ export const MerchantStores: React.FC<Props> = ({ user, setView, theme, forceAdd
                       <div className="flex items-start gap-2">
                         <span className={`text-[10px] font-bold mt-0.5 ${isDark ? 'text-red-400' : 'text-red-500'}`}>•</span>
                         <p className={`text-[11px] leading-snug ${isDark ? 'text-red-300' : 'text-red-700'}`}>
-                          All active, pending, and under-review campaigns for this store will be <span className="font-bold">immediately expired</span> and removed from the consumer app.
+                          All active, pending, and under-review deals for this store will be <span className="font-bold">immediately expired</span> and removed from the consumer app.
                         </p>
                       </div>
                       {activeStores.length === 1 && (

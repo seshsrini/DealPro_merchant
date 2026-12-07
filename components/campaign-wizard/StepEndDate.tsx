@@ -98,7 +98,7 @@ export const StepEndDate: React.FC<StepEndDateProps> = ({ value, startDate, onCh
         />
         {durationDays > 0 && (
           <p className={`text-xs mt-2 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-            Campaign duration: {durationDays} day{durationDays !== 1 ? 's' : ''}
+            Deal duration: {durationDays} day{durationDays !== 1 ? 's' : ''}
           </p>
         )}
         {startDate && maxEndDate && (

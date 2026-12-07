@@ -833,7 +833,7 @@ const AppContent: React.FC = () => {
               <BarChart3 className="w-5 h-5 text-slate-600 mt-0.5 shrink-0" />
               <div>
                 <p className="text-base font-semibold text-slate-900">Insights</p>
-                <p className="text-sm text-slate-500">Track campaign performance in real-time.</p>
+                <p className="text-sm text-slate-500">Track deal performance in real-time.</p>
               </div>
             </div>
 

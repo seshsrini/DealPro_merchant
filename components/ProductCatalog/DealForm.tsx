@@ -301,7 +301,7 @@ export const DealForm: React.FC<DealFormProps> = ({ merchantCategory, theme, onA
             <input
               type="text"
               className={inputClass}
-              placeholder="Product name (becomes the campaign headline)"
+              placeholder="Product name (becomes the deal headline)"
               value={productName}
               onChange={e => setProductName(e.target.value.slice(0, 50))}
               maxLength={50}

@@ -186,9 +186,9 @@ export const MerchantTeam: React.FC<MerchantTeamProps> = ({ user, setView, theme
   };
 
   const PERM_LABELS: Record<string, string> = {
-    'campaign.create': 'Create Campaigns',
-    'campaign.edit': 'Edit Campaigns',
-    'campaign.delete': 'Delete Campaigns',
+    'campaign.create': 'Create Deals',
+    'campaign.edit': 'Edit Deals',
+    'campaign.delete': 'Delete Deals',
     'dotd.create': 'Create Deal of Day',
     'dotd.edit': 'Edit Deal of Day',
     'catalogue.manage': 'Manage Catalogue',

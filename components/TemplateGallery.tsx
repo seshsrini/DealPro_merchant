@@ -194,7 +194,7 @@ export const TemplateGallery: React.FC<TemplateGalleryProps> = ({
                   <Sparkles className={`w-7 h-7 ${isDark ? 'text-slate-600' : 'text-slate-400'}`} />
                 </div>
                 <p className={`text-sm font-medium ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>No templates in this category</p>
-                <p className={`text-xs mt-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Create a campaign and save it as a template!</p>
+                <p className={`text-xs mt-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Create a deal and save it as a template!</p>
               </div>
             ) : (
               filteredTemplates.map((template) => (

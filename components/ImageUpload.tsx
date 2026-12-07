@@ -144,7 +144,7 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({ onImageSelected, previ
           )}
           <div className="text-center">
             <p className={`text-xs font-medium ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
-              {isCompressing ? 'Optimizing image...' : 'Upload Campaign Image'}
+              {isCompressing ? 'Optimizing image...' : 'Upload Deal Image'}
             </p>
             <p className={`text-[10px] mt-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
               JPEG/PNG up to 500KB (Auto-compressed)

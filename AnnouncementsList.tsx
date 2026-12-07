@@ -66,7 +66,7 @@ export const AnnouncementsList: React.FC<Props> = ({ user, theme, onBack }) => {
           <div className="flex flex-col items-center justify-center py-16 text-center">
             <Megaphone className={`w-10 h-10 mb-3 ${isDark ? 'text-slate-700' : 'text-slate-300'}`} />
             <p className={`text-sm font-medium ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>No announcements yet</p>
-            <p className="text-xs text-slate-400 mt-1">Create one from the My Campaigns page.</p>
+            <p className="text-xs text-slate-400 mt-1">Create one from the My Deals page.</p>
           </div>
         ) : (
           items.map((a) => {

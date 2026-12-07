@@ -12,7 +12,7 @@ const TOUR_STEPS: DriveStep[] = [
     element: '#ctour-new-deal',
     popover: {
       title: 'Create a New Deal',
-      description: 'Tap here to create a new campaign step by step. Upload an image, write a headline, set your offer, and publish!',
+      description: 'Tap here to create a new deal step by step. Upload an image, write a headline, set your offer, and publish!',
       side: 'bottom',
       align: 'center',
     },
@@ -21,7 +21,7 @@ const TOUR_STEPS: DriveStep[] = [
     element: '#ctour-modify-deal',
     popover: {
       title: 'Modify Existing Deal',
-      description: 'Want to update a live campaign? Tap here to scroll to your deals list, then tap Edit on any deal.',
+      description: 'Want to update a live deal? Tap here to scroll to your deals list, then tap Edit on any deal.',
       side: 'bottom',
       align: 'center',
     },
@@ -29,8 +29,8 @@ const TOUR_STEPS: DriveStep[] = [
   {
     element: '#ctour-tabs',
     popover: {
-      title: 'Campaign Status',
-      description: 'Track your campaigns here — Live (currently active) and Expired (past deals). Tap any deal\'s Edit button to modify it.',
+      title: 'Deal Status',
+      description: 'Track your deals here — Live (currently active) and Expired (past deals). Tap any deal\'s Edit button to modify it.',
       side: 'top',
       align: 'center',
     },
