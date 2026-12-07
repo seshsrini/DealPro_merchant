@@ -20,6 +20,7 @@ import { Loader2 } from 'lucide-react';
 import { StepWelcome } from './components/merchant-onboarding/StepWelcome';
 import { StepFullName } from './components/merchant-onboarding/StepFullName';
 import { StepStoreName } from './components/merchant-onboarding/StepStoreName';
+import { StepStoreLogo } from './components/merchant-onboarding/StepStoreLogo';
 import { StepStoreAddress } from './components/merchant-onboarding/StepStoreAddress';
 import { StepAddMoreStores } from './components/merchant-onboarding/StepAddMoreStores';
 import { StepBusinessVerification } from './components/merchant-onboarding/StepBusinessVerification';
@@ -106,7 +107,9 @@ function wizardReducer(state: WizardState, action: WizardAction): WizardState {
 
 // --- Step Definitions ---
 const STEP_LABELS = [
-  'Welcome', 'Name', 'Store', '', 'Address', 'Stores',
+  // Index 3 was the old Category step; it now holds the (optional) store logo, so no
+  // other step number moved (drafts, resume and step-specific effects stay valid).
+  'Welcome', 'Name', 'Store', 'Logo', 'Address', 'Stores',
   'Verification', 'Review', 'Terms', 'Privacy', 'Plan', 'Payment', 'Done',
 ];
 const TOTAL_STEPS = STEP_LABELS.length;
@@ -153,6 +156,12 @@ export const MerchantOnboarding: React.FC<MerchantOnboardingProps> = ({
   // an automatic GST re-verify with the corrected name.
   const [gstReverifyNonce, setGstReverifyNonce] = useState(0);
   const [hasExistingStores, setHasExistingStores] = useState(false);
+  // Business logo (step 3). Saved straight to merchant_profiles by set-merchant-logo on upload.
+  const [logoUrl, setLogoUrl] = useState<string | null>((user as any).logo_url ?? null);
+  const handleLogoChange = (url: string | null) => {
+    setLogoUrl(url);
+    setUser({ ...user, logo_url: url } as any);
+  };
   const [lastSubscriptionFee, setLastSubscriptionFee] = useState(0);
   const [lastFeeInclGst, setLastFeeInclGst] = useState(false);
   const [lastSubscriptionId, setLastSubscriptionId] = useState<number | null>(null);
@@ -249,7 +258,8 @@ export const MerchantOnboarding: React.FC<MerchantOnboardingProps> = ({
       } catch { /* assume no stores */ }
 
       // Steps: 0=Welcome, 1=Name, 2=Store, 4=Address, 5=Stores, 6=Verification, 7=Review, 8=Terms, 9=Privacy
-      // (Step 3 Category removed — auto-computed as single/multiple at submission)
+      // (Step 3 is the optional Logo step, reached from step 2 — not a resume point.
+      //  Category is auto-computed as single/multiple at submission.)
       // Brand-new merchants (no full_name) always start at step 0 (Welcome) — they must acknowledge it.
       // Returning merchants who partially completed onboarding skip to their first missing step.
       let startStep = 0;
@@ -321,7 +331,7 @@ export const MerchantOnboarding: React.FC<MerchantOnboardingProps> = ({
       case 0: return true; // Welcome — always skippable
       case 1: return !!state.fullName;
       case 2: return !!state.storeName;
-      case 3: return true; // Category step removed — always skipped
+      case 3: return !!logoUrl; // Logo (optional) — skipped only when one is already set
       case 4: return hasExistingStores || state.stores.some(s => !!(s.city || s.street || s.pincode));
       case 5: return hasExistingStores; // Only skip if stores already exist in DB; always show for new signups
       case 6: return !!state.businessType;
@@ -684,9 +694,18 @@ export const MerchantOnboarding: React.FC<MerchantOnboardingProps> = ({
           />
         );
       case 3:
-        // Category step removed — auto-computed (single/multiple) at submission.
-        // Never navigated to; render nothing so the old screen can't appear.
-        return null;
+        // Business logo — optional; "Skip for now" continues. (Category, which used to
+        // live here, is auto-computed as single/multiple at submission.)
+        return (
+          <StepStoreLogo
+            logoUrl={logoUrl}
+            storeName={state.storeName}
+            onChange={handleLogoChange}
+            onNext={handleNext}
+            onBack={returnToReview ? undefined : handleBack}
+            theme={theme}
+          />
+        );
       case 4:
         return (
           <StepStoreAddress
