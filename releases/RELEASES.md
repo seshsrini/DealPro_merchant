@@ -20,6 +20,47 @@ timestamp. Both are therefore unique and monotonic per build.
 
 ---
 
+## 2026.12.07.1819 — versionCode 1796685550
+
+| | |
+|---|---|
+| File | `dealfynd-merchant-PROD-2026.12.07.1819-vc1796685550.aab` |
+| SHA-256 | `77b334d14ef0e7953d5effb0dd8941df2beccfcd07f5fe21005e3c283df358f0` |
+| Size | 26,093,382 bytes |
+| targetSdk / minSdk | 36 / 24 |
+| Signing key | `CN=DealPro` release key (jarsigner verified) |
+| Backend | PROD Supabase `trrinhrajmsnkjnwtncz` only |
+| Commit | `3dc0259` |
+| Play status | pending upload |
+
+Everything in `2026.12.02.1714` plus (tested on DEV first):
+
+- **Welcome carousel.** Three slides shown once, on a merchant's first visit after signup
+  (create deals; tell every walk-in customer to download DealFynd; refer 5 merchants for a
+  free month), in the language chosen at signup.
+- **Signup keeps its language.** The language picked during signup is saved to the profile
+  (it used to fall back to English).
+- **"Deals" instead of "Campaigns"** throughout the merchant app, in all 9 languages, and in
+  the server text (AI assistant, insight tips, deal-score messages, smart notifications, the
+  new-claim push). The six edge functions were deployed to PROD on 2026-12-07.
+- **Store posters.** Profile → Refer Consumers prints the real DealFynd A4 poster (Tamil,
+  Kannada or Hindi, matched to the store's state) with the store's own referral QR and code.
+  Adds ~4 MB of poster images to the bundle.
+- **Signup: one account for all stores.** A short notice on the store-address step: stores
+  under the same GST / Udyam / other registration are added here, no new signup per store.
+- **Signup: optional store-logo step** right after the business name (content-checked by
+  `set-merchant-logo`; "Skip for now" continues).
+
+Play "What's new":
+
+```
+• Welcome tour for new merchants.
+• "Campaigns" are now called "Deals".
+• Print ready-made DealFynd posters with your store's QR code, in your local language.
+• Add your store logo during signup.
+• Small fixes and improvements.
+```
+
 ## 2026.12.02.1714 — versionCode 1796211887
 
 | | |
