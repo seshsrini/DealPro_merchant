@@ -94,7 +94,7 @@ Deno.serve(async (req) => {
           field: 'launch_date',
           severity: 'error',
           message: 'Launch date too soon',
-          suggestion: 'Campaign must start at least 2 days from now to give better consumer value and time for promotion.',
+          suggestion: 'Deal must start at least 2 days from now to give better consumer value and time for promotion.',
           impact: 'May be rejected',
           currentValue: `${daysAhead} day${daysAhead !== 1 ? 's' : ''} ahead`,
           recommendedValue: 'At least 2 days ahead',
@@ -228,7 +228,7 @@ Deno.serve(async (req) => {
       suggestions.push({
         field: 'overall',
         severity: 'error',
-        message: 'Campaign has critical issues',
+        message: 'Deal has critical issues',
         suggestion: 'Fix the errors above before submitting. These issues may cause rejection or poor performance.',
         impact: 'High risk of rejection',
       });
@@ -236,16 +236,16 @@ Deno.serve(async (req) => {
       suggestions.push({
         field: 'overall',
         severity: 'success',
-        message: 'Excellent campaign setup!',
-        suggestion: 'Your campaign is optimized for maximum engagement. Ready to launch!',
+        message: 'Excellent deal setup!',
+        suggestion: 'Your deal is optimized for maximum engagement. Ready to launch!',
         impact: 'Very high success probability',
       });
     } else if (score >= 70) {
       suggestions.push({
         field: 'overall',
         severity: 'success',
-        message: 'Good campaign setup',
-        suggestion: 'Your campaign looks solid. Consider the suggestions above for even better results.',
+        message: 'Good deal setup',
+        suggestion: 'Your deal looks solid. Consider the suggestions above for even better results.',
         impact: 'High success probability',
       });
     }

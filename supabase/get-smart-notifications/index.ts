@@ -261,7 +261,7 @@ Deno.serve(async (req) => {
         type: 'urgent',
         title: '⏳ Deals Expiring Soon',
         message: `${expiringDeals} deal${expiringDeals > 1 ? 's' : ''} expiring in 3 days! Create new ones to keep your deals live.`,
-        actionText: 'View Campaigns',
+        actionText: 'View Deals',
         actionRoute: '/merchant/campaigns',
         icon: 'alert-triangle',
         priority: 5,

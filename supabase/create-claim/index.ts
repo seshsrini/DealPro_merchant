@@ -157,7 +157,7 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ error: 'Merchant ID is required.' }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400 });
     }
     if (!isString(campaignId) || campaignId.length < 1) {
-      return new Response(JSON.stringify({ error: 'Campaign ID is required.' }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400 });
+      return new Response(JSON.stringify({ error: 'Deal ID is required.' }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400 });
     }
     if (!isString(claimNo) || claimNo.length < 1) {
       return new Response(JSON.stringify({ error: 'Claim number is required.' }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400 });
@@ -181,7 +181,7 @@ Deno.serve(async (req) => {
       // The caller's OWN existing code (consumerId === authenticated user, checked above),
       // so "Chat with merchant" can reuse it instead of failing.
       return new Response(JSON.stringify({
-        error: 'You already have an active or redeemed claim for this campaign.',
+        error: 'You already have an active or redeemed claim for this deal.',
         existingClaimNo: existingClaim.claim_no ?? null,
         isRedeemed: existingClaim.is_redeemed === true,
       }), {
@@ -234,7 +234,7 @@ Deno.serve(async (req) => {
           .maybeSingle();
         return new Response(JSON.stringify({
           error: 'ALREADY_CLAIMED',
-          message: 'You already have an active or redeemed claim for this campaign.',
+          message: 'You already have an active or redeemed claim for this deal.',
           existingClaimNo: raced?.claim_no ?? null,
           isRedeemed: raced?.is_redeemed === true,
         }), {
@@ -258,7 +258,7 @@ Deno.serve(async (req) => {
           body: JSON.stringify({
             merchant_id: merchantId,
             title: isDealOfDay ? 'New Deal of the Day claim 🎉' : 'New claim on your deal 🎉',
-            body: 'A customer just claimed one of your deals. Tap to view your campaigns.',
+            body: 'A customer just claimed one of your deals. Tap to view your deals.',
             data: { type: 'new_claim', campaign_id: String(campaignId) },
           }),
         }).then(() => {}, () => {});

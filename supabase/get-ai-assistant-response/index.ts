@@ -221,7 +221,7 @@ Deno.serve(async (req) => {
     // ========== ANALYTICS/PERFORMANCE QUERIES ==========
     else if (normalizedQuery.includes('analytics') || normalizedQuery.includes('performance') || normalizedQuery.includes('how am i') || normalizedQuery.includes('stats')) {
       response = {
-        message: `📊 **Your Quick Stats:**\n\n• **${productCount} active products/items**\n• **${campaignCount} total campaigns**\n• **${activeCampaigns} active deals**\n\nYour business is ${productCount < 5 ? 'growing - building foundation' : productCount < 15 ? 'emerging - gaining traction' : 'established - competitive player'}!`,
+        message: `📊 **Your Quick Stats:**\n\n• **${productCount} active products/items**\n• **${campaignCount} total deals**\n• **${activeCampaigns} active deals**\n\nYour business is ${productCount < 5 ? 'growing - building foundation' : productCount < 15 ? 'emerging - gaining traction' : 'established - competitive player'}!`,
         suggestions: [
           'How can I improve sales?',
           'When should I launch my next deal?',
@@ -252,9 +252,9 @@ Deno.serve(async (req) => {
       (normalizedQuery.includes('campaign') || normalizedQuery.includes('deal'))
     ) {
       response = {
-        message: '📅 **Campaign Date Rules:**\n\n**Start Date:**\n• Must be at least **2 days** from today\n• This ensures better value for consumers and time for proper promotion\n\n**End Date:**\n• Must be **15 days** from the start date\n• This provides maximum consumer benefit and engagement window\n\n**Why these rules?**\n• 2-day minimum gives consumers advance notice\n• 15-day duration maximizes deal visibility\n• Longer deals perform 3.2x better than short ones\n\n💡 **Best timing:** Launch on Friday evenings (6-8 PM) for 4.5x better engagement!',
+        message: '📅 **Deal Date Rules:**\n\n**Start Date:**\n• Must be at least **2 days** from today\n• This ensures better value for consumers and time for proper promotion\n\n**End Date:**\n• Must be **15 days** from the start date\n• This provides maximum consumer benefit and engagement window\n\n**Why these rules?**\n• 2-day minimum gives consumers advance notice\n• 15-day duration maximizes deal visibility\n• Longer deals perform 3.2x better than short ones\n\n💡 **Best timing:** Launch on Friday evenings (6-8 PM) for 4.5x better engagement!',
         actionButton: {
-          text: 'Create Campaign',
+          text: 'Create Deal',
           route: '/merchant/campaigns',
         },
         suggestions: [
@@ -268,9 +268,9 @@ Deno.serve(async (req) => {
     else if ((normalizedQuery.includes('how') && (normalizedQuery.includes('create') || normalizedQuery.includes('add'))) || normalizedQuery.includes('how do i')) {
       if (normalizedQuery.includes('deal') || normalizedQuery.includes('campaign')) {
         response = {
-          message: '📝 **How to Create a Deal:**\n\n1. Go to **Campaigns** page\n2. Click **"Create New Campaign"** button\n3. Fill in deal details:\n   • Product/item/service name\n   • Discount percentage\n   • **Start date:** At least 2 days from today\n   • **End date:** 15 days from start date\n   • Deal category\n   • Upload image\n4. Submit for review\n\n💡 **Important:** Start date should be minimum 2 days ahead to give better value. Deal runs for 15 days from start date for maximum consumer benefit!\n\n💡 **Best timing:** Launch on Friday evenings (6-8 PM) for 4.5x better engagement!',
+          message: '📝 **How to Create a Deal:**\n\n1. Go to **Deals** page\n2. Click **"Create New Deal"** button\n3. Fill in deal details:\n   • Product/item/service name\n   • Discount percentage\n   • **Start date:** At least 2 days from today\n   • **End date:** 15 days from start date\n   • Deal category\n   • Upload image\n4. Submit for review\n\n💡 **Important:** Start date should be minimum 2 days ahead to give better value. Deal runs for 15 days from start date for maximum consumer benefit!\n\n💡 **Best timing:** Launch on Friday evenings (6-8 PM) for 4.5x better engagement!',
           actionButton: {
-            text: 'Go to Campaigns',
+            text: 'Go to Deals',
             route: '/merchant/campaigns',
           },
           suggestions: [
@@ -307,9 +307,9 @@ Deno.serve(async (req) => {
     else if (normalizedQuery.includes('where') || normalizedQuery.includes('find') || normalizedQuery.includes('navigate') || normalizedQuery.includes('go to')) {
       if (normalizedQuery.includes('campaign') || normalizedQuery.includes('deal')) {
         response = {
-          message: '📍 Your **Campaigns** page shows all your deals (active, expired, pending review). You can create new deals, edit existing ones, and track performance there.',
+          message: '📍 Your **Deals** page shows all your deals (active, expired, pending review). You can create new deals, edit existing ones, and track performance there.',
           actionButton: {
-            text: 'Go to Campaigns',
+            text: 'Go to Deals',
             route: '/merchant/campaigns',
           },
           suggestions: [
@@ -327,7 +327,7 @@ Deno.serve(async (req) => {
           },
           suggestions: [
             'How do I add products/items?',
-            'Where are my campaigns?',
+            'Where are my deals?',
             'Show me analytics',
           ],
         };
@@ -339,7 +339,7 @@ Deno.serve(async (req) => {
             route: '/merchant/analytics',
           },
           suggestions: [
-            'Where are my campaigns?',
+            'Where are my deals?',
             'Show me AI insights',
             'How can I improve sales?',
           ],
@@ -348,7 +348,7 @@ Deno.serve(async (req) => {
         response = {
           message: '📍 Your **Profile** page lets you edit business details, contact info, and account settings. Access it from the menu.',
           suggestions: [
-            'Where are my campaigns?',
+            'Where are my deals?',
             'Show me analytics',
             'How do I create a deal?',
           ],
@@ -368,9 +368,9 @@ Deno.serve(async (req) => {
         };
       } else {
         response = {
-          message: '📍 **Main Pages:**\n\n• **Campaigns** - Create and manage deals\n• **Catalogue** - Add and organize products/items\n• **Analytics** - View performance metrics\n• **AI Insights** - Get smart recommendations\n• **Profile** - Edit account details\n\nWhich page do you want to visit?',
+          message: '📍 **Main Pages:**\n\n• **Deals** - Create and manage deals\n• **Catalogue** - Add and organize products/items\n• **Analytics** - View performance metrics\n• **AI Insights** - Get smart recommendations\n• **Profile** - Edit account details\n\nWhich page do you want to visit?',
           suggestions: [
-            'Go to campaigns',
+            'Go to deals',
             'Go to catalogue',
             'Show me analytics',
           ],
@@ -399,20 +399,20 @@ Deno.serve(async (req) => {
         };
       } else if (normalizedQuery.includes('needs review') || (normalizedQuery.includes('need') && normalizedQuery.includes('review'))) {
         response = {
-          message: '🔄 **"Needs Review" Status:**\n\nThis means the administrator has reviewed your campaign and requested corrections.\n\n**What to do:**\n1. Go to **Campaigns** page\n2. Click on **"Needs Review"** tab\n3. Find your campaign there\n4. **Look for admin comments** displayed just below the campaign details\n5. Make the requested corrections\n6. Resubmit for review\n\n💡 Admin comments tell you exactly what needs to be fixed!',
+          message: '🔄 **"Needs Review" Status:**\n\nThis means the administrator has reviewed your deal and requested corrections.\n\n**What to do:**\n1. Go to **Deals** page\n2. Click on **"Needs Review"** tab\n3. Find your deal there\n4. **Look for admin comments** displayed just below the deal details\n5. Make the requested corrections\n6. Resubmit for review\n\n💡 Admin comments tell you exactly what needs to be fixed!',
           actionButton: {
-            text: 'Go to Campaigns',
+            text: 'Go to Deals',
             route: '/merchant/campaigns',
           },
           suggestions: [
             'How do I create a deal?',
             'What are other deal statuses?',
-            'Where are my campaigns?',
+            'Where are my deals?',
           ],
         };
       } else if (normalizedQuery.includes('status') && normalizedQuery.includes('deal')) {
         response = {
-          message: '📊 **Deal Statuses:**\n\n• **Pending Review** - Waiting for admin approval\n• **Active** - Live and visible to customers\n• **Expired** - Past end date\n• **Needs Review** - Admin requested corrections (check comments in campaign)\n\n💡 Most deals get approved within 24 hours!',
+          message: '📊 **Deal Statuses:**\n\n• **Pending Review** - Waiting for admin approval\n• **Active** - Live and visible to customers\n• **Expired** - Past end date\n• **Needs Review** - Admin requested corrections (check comments in the deal)\n\n💡 Most deals get approved within 24 hours!',
           suggestions: [
             'How do I create a deal?',
             'When should I launch my next deal?',
@@ -457,11 +457,11 @@ Deno.serve(async (req) => {
     // ========== HELP QUERIES ==========
     else if (normalizedQuery.includes('help') || normalizedQuery === 'what can you do') {
       response = {
-        message: '🤖 I\'m your complete assistant! Ask me about:\n\n**📊 Business Insights:**\n• "When should I launch my next deal?"\n• "What discount should I offer?"\n• "How can I improve sales?"\n\n**🧭 Navigation:**\n• "Where are my campaigns?"\n• "Show me analytics"\n\n**📚 How-To Guides:**\n• "How do I create a deal?"\n• "How do I add products/items?"\n\n**💡 Feature Explanations:**\n• "What is Deal of the Day?"\n• "What are AI insights?"\n\nJust ask naturally!',
+        message: '🤖 I\'m your complete assistant! Ask me about:\n\n**📊 Business Insights:**\n• "When should I launch my next deal?"\n• "What discount should I offer?"\n• "How can I improve sales?"\n\n**🧭 Navigation:**\n• "Where are my deals?"\n• "Show me analytics"\n\n**📚 How-To Guides:**\n• "How do I create a deal?"\n• "How do I add products/items?"\n\n**💡 Feature Explanations:**\n• "What is Deal of the Day?"\n• "What are AI insights?"\n\nJust ask naturally!',
         suggestions: [
           'How do I create a deal?',
           'What discount should I offer?',
-          'Where are my campaigns?',
+          'Where are my deals?',
           'How can I improve sales?',
         ],
       };
