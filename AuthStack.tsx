@@ -5,6 +5,7 @@ import { userService, isExistingMerchantProfile } from './services/userService';
 import { biometricService } from './services/biometricService';
 import { merchantSubscriptionService } from './services/merchantSubscriptionService';
 import { fcmService } from './services/fcmService';
+import { editProfileService } from './services/editProfileService';
 import { useTranslation } from './contexts/LanguageContext';
 import { OtpVerificationModal } from './OtpVerificationModal';
 import {
@@ -134,7 +135,18 @@ export const AuthStack: React.FC<AuthStackProps> = ({ view, setView, setUser, lo
     await updateSupabaseSession(session);
     const userRole = userProfile.role || 'merchant';
 
-    if (userProfile.lang_preference) {
+    // Language. A merchant still signing up has just picked a language on the language screen,
+    // but login-merchant creates their profile with the column default ('en'). Applying that
+    // would switch the signup wizard and the welcome carousel to English, so during signup the
+    // language on screen wins and is saved to the profile. Once onboarding is complete, the
+    // saved preference (Edit Profile) wins on every login, as before.
+    const signingUp = userRole === 'merchant' && userProfile.onboarding_complete !== true;
+    if (signingUp && locale && userProfile.lang_preference !== locale) {
+      userProfile.lang_preference = locale;
+      editProfileService
+        .updateUserProfile(userProfile.id, 'merchant', { lang_preference: locale })
+        .catch((e: any) => console.warn('[AuthStack] Could not save signup language:', e?.message));
+    } else if (userProfile.lang_preference) {
       setLocale(userProfile.lang_preference);
     }
 

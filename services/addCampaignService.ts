@@ -323,7 +323,7 @@ ALWAYS return the reason in English regardless of the input language.`,
     const { data, error } = await supabase.functions.invoke('repair-translations', {
       body: { merchantId: merchantId as string },
     });
-    if (error) throw new Error('Unable to process campaign. Please try again.');
+    if (error) throw new Error('Unable to process deal. Please try again.');
     return data;
   },
 
@@ -332,7 +332,7 @@ ALWAYS return the reason in English regardless of the input language.`,
     const { data, error } = await supabase.functions.invoke('get-all', {
       method: 'POST', // Changed from GET to POST
     });
-    if (error) throw new Error('Unable to process campaign. Please try again.');
+    if (error) throw new Error('Unable to process deal. Please try again.');
     return data as Deal[];
   },
   
@@ -345,7 +345,7 @@ ALWAYS return the reason in English regardless of the input language.`,
     const { data, error } = await supabase.functions.invoke('get-by-merchant', {
       body: { merchantId },
     });
-    if (error) throw new Error('Unable to process campaign. Please try again.');
+    if (error) throw new Error('Unable to process deal. Please try again.');
     if (!Array.isArray(data)) return [];
     return data.map((d: any) => ({
       ...d,
@@ -380,7 +380,7 @@ ALWAYS return the reason in English regardless of the input language.`,
     const { data, error } = await supabase.functions.invoke('get-by-status', {
       body: { status },
     });
-    if (error) throw new Error('Unable to process campaign. Please try again.');
+    if (error) throw new Error('Unable to process deal. Please try again.');
     return data as Deal[];
   },
 
@@ -389,7 +389,7 @@ ALWAYS return the reason in English regardless of the input language.`,
     const { data, error } = await supabase.functions.invoke('get-store-categories', {
       method: 'GET',
     });
-    if (error) throw new Error('Unable to process campaign. Please try again.');
+    if (error) throw new Error('Unable to process deal. Please try again.');
     return data as string[];
   },
 
@@ -585,7 +585,7 @@ ALWAYS return the reason in English regardless of the input language.`,
       } catch (parseErr: any) {
         if (parseErr.message && parseErr.message !== error.message) throw parseErr;
       }
-      throw new Error('Unable to process campaign. Please try again.');
+      throw new Error('Unable to process deal. Please try again.');
     }
     return data;
   },
@@ -597,7 +597,7 @@ ALWAYS return the reason in English regardless of the input language.`,
     const { data, error } = await supabase.functions.invoke('admin-update-campaign', {
       body: payload,
     });
-    if (error) throw new Error('Unable to process campaign. Please try again.');
+    if (error) throw new Error('Unable to process deal. Please try again.');
     return data;
   },
 
@@ -607,7 +607,7 @@ ALWAYS return the reason in English regardless of the input language.`,
     const { data, error } = await supabase.functions.invoke('approve-campaign', {
       body: payload,
     });
-    if (error) throw new Error('Unable to process campaign. Please try again.');
+    if (error) throw new Error('Unable to process deal. Please try again.');
     return data;
   },
 
@@ -617,7 +617,7 @@ ALWAYS return the reason in English regardless of the input language.`,
     const { data, error } = await supabase.functions.invoke('get-one', {
       body: { campaignId },
     });
-    if (error) throw new Error('Unable to process campaign. Please try again.');
+    if (error) throw new Error('Unable to process deal. Please try again.');
     return data as Deal;
   },
 
@@ -637,7 +637,7 @@ ALWAYS return the reason in English regardless of the input language.`,
           return body as { success: boolean, message?: string, error?: string };
         }
       } catch { /* not a JSON error body — fall through to throw */ }
-      throw new Error('Unable to process campaign. Please try again.');
+      throw new Error('Unable to process deal. Please try again.');
     }
     return data as { success: boolean, message?: string, error?: string };
   },
@@ -647,7 +647,7 @@ ALWAYS return the reason in English regardless of the input language.`,
     const { data, error } = await supabase.functions.invoke('get-merchant-images', {
       body: { merchantId: mId as string },
     });
-    if (error) throw new Error('Unable to process campaign. Please try again.');
+    if (error) throw new Error('Unable to process deal. Please try again.');
     const uniqueImages = Array.from(new Set((data as {url: string, name?: string}[] || []).map(i => i.url)))
       .map(url => (data as {url: string, name?: string}[]).find(i => i.url === url)!);
     return uniqueImages;

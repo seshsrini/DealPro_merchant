@@ -1050,7 +1050,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                   )}
                   {deal.start_date && deal.end_date && (
                     <div>
-                      <p className={`text-xs font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-900'}`}>Campaign Period</p>
+                      <p className={`text-xs font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-900'}`}>Deal Period</p>
                       <p className={`text-sm ${isDark ? 'text-white' : 'text-slate-900'}`}>{formatDateUTC(deal.start_date)} — {formatDateUTC(deal.end_date)}</p>
                     </div>
                   )}
@@ -1059,7 +1059,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
               {/* Campaign Performance */}
               <div className={`rounded-xl border p-4 mb-4 ${isDark ? 'border-slate-700 bg-slate-800/50' : 'border-slate-200 bg-slate-50'}`}>
-                <p className={`text-[10px] font-semibold uppercase tracking-wider mb-3 ${isDark ? 'text-slate-300' : 'text-slate-900'}`}>Campaign Performance</p>
+                <p className={`text-[10px] font-semibold uppercase tracking-wider mb-3 ${isDark ? 'text-slate-300' : 'text-slate-900'}`}>Deal Performance</p>
                 <div className="grid grid-cols-3 gap-2">
                   <div className="text-center">
                     <p className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{clickCounts[deal.campaign_id] || 0}</p>

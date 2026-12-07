@@ -12,7 +12,7 @@ const TOUR_STEPS: DriveStep[] = [
     element: '#tour-new-deal',
     popover: {
       title: 'Create a New Deal',
-      description: 'Tap here to create a new deal campaign. Add a catchy title, offer value, description, and an image to attract customers.',
+      description: 'Tap here to create a new deal. Add a catchy title, offer value, description, and an image to attract customers.',
       side: 'top',
       align: 'start',
     },

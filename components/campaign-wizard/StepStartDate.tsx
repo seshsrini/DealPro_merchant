@@ -72,7 +72,7 @@ export const StepStartDate: React.FC<StepStartDateProps> = ({ value, onChange, o
 
       <div style={floatIn(400, visible)} className={`mt-6 p-4 rounded-xl ${isDark ? 'bg-slate-800/50' : 'bg-slate-50'}`}>
         <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-          Your campaign will go live at the start of this date and will be visible to all customers in your area.
+          Your deal will go live at the start of this date and will be visible to all customers in your area.
         </p>
       </div>
 
