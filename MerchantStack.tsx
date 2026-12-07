@@ -26,6 +26,7 @@ import { merchantService } from './services/merchantService';
 import { AIAssistantChat } from './AIAssistantChat'; // Import AI Assistant Chat
 import { FeatureTour } from './components/FeatureTour'; // Import Feature Tour
 import { CampaignTour } from './components/CampaignTour'; // Import Campaign Tour
+import { WelcomeCarousel, isWelcomePending } from './components/WelcomeCarousel';
 import { CampaignWizard } from './CampaignWizard';
 import { AnnouncementWizard } from './AnnouncementWizard';
 import { AnnouncementsList } from './AnnouncementsList';
@@ -71,6 +72,11 @@ export const MerchantStack: React.FC<MerchantStackProps> = ({
   const effectiveMerchantId = (user as any).staff_merchant_id || user.id;
   const isStaff = !!(user as any).staff_role && (user as any).staff_role !== 'owner';
   const [storeGate, setStoreGate] = useState<'open' | 'blocked'>('open');
+  // One-time welcome carousel, armed by onboarding when signup finishes. Owners only.
+  const [showWelcome, setShowWelcome] = useState(false);
+  useEffect(() => {
+    setShowWelcome(!isStaff && !!user.id && isWelcomePending(user.id));
+  }, [user.id, isStaff]);
 
   // Profile gate (backstop): a merchant must NEVER reach the dashboard / deal
   // creation with mandatory onboarding fields missing. Routing in AuthStack is
@@ -293,13 +299,17 @@ export const MerchantStack: React.FC<MerchantStackProps> = ({
   return (
     <>
       {currentView}
-      {view === 'merchant_dashboard' && storeGate !== 'blocked' && (
+      {/* The dashboard tour waits for the welcome carousel, then highlights New Deal / Scan & Verify. */}
+      {view === 'merchant_dashboard' && storeGate !== 'blocked' && !showWelcome && (
         <FeatureTour userId={user.id} theme={theme} />
       )}
-      {view === 'merchant_deals' && storeGate !== 'blocked' && (
+      {view === 'merchant_deals' && storeGate !== 'blocked' && !showWelcome && (
         <CampaignTour userId={user.id} theme={theme} />
       )}
       {storeGate !== 'blocked' && <AIAssistantChat user={user} theme={theme} setView={setView} />}
+      {showWelcome && storeGate !== 'blocked' && (
+        <WelcomeCarousel userId={user.id} theme={theme} onClose={() => setShowWelcome(false)} />
+      )}
 
       {/* Store gate: fullscreen block when merchant has no stores */}
       {storeGate === 'blocked' && (
