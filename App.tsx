@@ -23,6 +23,7 @@ import { BusinessRegistrationRequired } from './components/BusinessRegistrationR
 import { hasBusinessDocument } from './components/merchant-onboarding/signupValidation';
 import { QRscan } from './QRscan';
 import { WebLoginApprovalModal } from './components/WebLoginApprovalModal';
+import { welcomeBack } from './components/WelcomeCarousel';
 import { webLoginApprovalService, type PendingWebLogin } from './services/webLoginApprovalService';
 import { supabase, updateSupabaseSession } from './services/supabaseClient';
 import { App as CapApp } from '@capacitor/app';
@@ -759,6 +760,7 @@ const AppContent: React.FC = () => {
   // exit, pre-auth roots exit the app, everything else does in-app back.
   useEffect(() => {
     const listener = CapApp.addListener('backButton', () => {
+      if (welcomeBack.handler) { welcomeBack.handler(); return; } // welcome carousel open: back steps through it
       if (showExitConfirm) { setShowExitConfirm(false); return; }
       if (user.isLoggedIn && view === 'merchant_dashboard') { setShowExitConfirm(true); return; }
       if (!user.isLoggedIn && (view === 'welcome' || view === 'login' || view === 'splash')) { CapApp.exitApp(); return; }

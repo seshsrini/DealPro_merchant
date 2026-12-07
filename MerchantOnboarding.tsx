@@ -29,6 +29,7 @@ import { StepReviewDetails } from './components/merchant-onboarding/StepReviewDe
 import { StepSubscription } from './components/merchant-onboarding/StepSubscription';
 import { StepPayment } from './components/merchant-onboarding/StepPayment';
 import { StepCongrats } from './components/merchant-onboarding/StepCongrats';
+import { markWelcomePending } from './components/WelcomeCarousel';
 import { signupMissing, hasAddressDetail, hasBusinessDocument, BUSINESS_DOC_COLUMN } from './components/merchant-onboarding/signupValidation';
 
 // --- Types ---
@@ -157,6 +158,11 @@ export const MerchantOnboarding: React.FC<MerchantOnboardingProps> = ({
   const [lastTierKey, setLastTierKey] = useState<string | null>(null);
 
   const DRAFT_KEY = `merchant_onboarding_draft_${user.id}`;
+
+  // Signup finished (Congrats): arm the one-time welcome carousel for the merchant's first visit.
+  useEffect(() => {
+    if (currentStep === 12 && user.id) markWelcomePending(user.id);
+  }, [currentStep, user.id]);
 
   // On mount: pre-fill wizard from existing profile data and skip to first missing step
   useEffect(() => {
