@@ -92,10 +92,10 @@ Deno.serve(async (req) => {
             next90Days: { period: '90 days', predictedRevenue: 0, confidence: 'low', minRevenue: 0, maxRevenue: 0 },
           },
           trends: { direction: 'stable', strength: 'weak', message: 'Not enough data yet' },
-          seasonalInsights: ['Start launching campaigns to build revenue history'],
+          seasonalInsights: ['Start launching deals to build revenue history'],
           whatIfScenarios: [],
           historicalData: [],
-          topInsights: ['No campaign data available yet'],
+          topInsights: ['No deal data available yet'],
         }),
         { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
@@ -249,9 +249,9 @@ Deno.serve(async (req) => {
     }
 
     if (trendDirection === 'up') {
-      seasonalInsights.push('Keep launching campaigns consistently to maintain growth momentum');
+      seasonalInsights.push('Keep launching deals consistently to maintain growth momentum');
     } else if (trendDirection === 'down') {
-      seasonalInsights.push('Consider increasing campaign frequency or improving discount offers');
+      seasonalInsights.push('Consider increasing deal frequency or improving discount offers');
     }
 
     // What-if scenarios
@@ -271,15 +271,15 @@ Deno.serve(async (req) => {
         impact: 'positive',
       },
       {
-        scenario: 'Run 2 campaigns per month',
-        description: 'Double your campaign frequency',
+        scenario: 'Run 2 deals per month',
+        description: 'Double your deal frequency',
         expectedChange: '+60-80%',
         predictedRevenue: Math.round(forecast30 * 1.70),
         impact: 'positive',
       },
       {
-        scenario: 'Reduce campaign duration to 10 days',
-        description: 'Shorter campaigns may reduce reach',
+        scenario: 'Reduce deal duration to 10 days',
+        description: 'Shorter deals may reduce reach',
         expectedChange: '-15-25%',
         predictedRevenue: Math.round(forecast30 * 0.80),
         impact: 'negative',
@@ -299,7 +299,7 @@ Deno.serve(async (req) => {
 
     if (historicalData.length >= 3) {
       const totalRedemptions = historicalData.reduce((sum, m) => sum + m.redemptions, 0);
-      topInsights.push(`💰 ${totalRedemptions} total redemptions across ${campaigns.length} campaigns`);
+      topInsights.push(`💰 ${totalRedemptions} total redemptions across ${campaigns.length} deals`);
     }
 
     if (forecast30 > currentMonthRevenue) {

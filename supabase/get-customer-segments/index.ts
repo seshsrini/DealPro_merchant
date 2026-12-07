@@ -68,8 +68,8 @@ Deno.serve(async (req) => {
           segments: [],
           engagementStatus: { active: 0, occasional: 0, dormant: 0 },
           categoryPreferences: {},
-          topInsights: ['No customer data yet. Create campaigns to start gathering insights!'],
-          recommendations: ['Launch your first campaign to attract customers'],
+          topInsights: ['No customer data yet. Create deals to start gathering insights!'],
+          recommendations: ['Launch your first deal to attract customers'],
         } as SegmentationInsights),
         { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
@@ -152,7 +152,7 @@ Deno.serve(async (req) => {
           segments: [],
           engagementStatus: { active: 0, occasional: 0, dormant: 0 },
           categoryPreferences: {},
-          topInsights: ['No customer engagement yet. Promote your campaigns to attract customers!'],
+          topInsights: ['No customer engagement yet. Promote your deals to attract customers!'],
           recommendations: ['Share your deals on social media', 'Offer competitive discounts (15-25%)'],
         } as SegmentationInsights),
         { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
@@ -279,7 +279,7 @@ Deno.serve(async (req) => {
     const recommendations: string[] = [];
 
     if (dormantCustomers > 0) {
-      recommendations.push(`Launch a win-back campaign with 25%+ discounts for ${dormantCustomers} dormant customers`);
+      recommendations.push(`Launch a win-back deal with 25%+ discounts for ${dormantCustomers} dormant customers`);
     }
 
     recommendations.push(`Focus Friday evening deals on ${highValueCustomers[0]?.topCategory || 'top category'} for high-value segment`);
