@@ -15,6 +15,12 @@ import { Locale } from '../types';
  */
 export const ONBOARDING_TRANSLATIONS: Record<Locale, Record<string, string>> = {
   en: {
+    // Store-logo step (optional)
+    ob_logo_title: "Add your store logo",
+    ob_logo_sub: "Customers see your logo next to your deals and store name.",
+    ob_logo_optional: "Optional",
+    ob_logo_skip: "Skip for now",
+    ob_logo_later: "You can add or change it anytime from Profile.",
     // Store-address step: one account covers every store under the same registration
     ob_multistore_title: "One account for all your stores",
     ob_multistore_body: "Have several stores under the same GST, Udyam or other registration? Add them all here. No need to sign up again for each store.",
@@ -183,6 +189,12 @@ export const ONBOARDING_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     ob_congrats_cta_setup: 'Set up subscription',
   },
   hi: {
+    // Store-logo step (optional)
+    ob_logo_title: "अपने स्टोर का लोगो जोड़ें",
+    ob_logo_sub: "ग्राहक आपके डील और स्टोर के नाम के साथ आपका लोगो देखेंगे।",
+    ob_logo_optional: "वैकल्पिक",
+    ob_logo_skip: "अभी छोड़ें",
+    ob_logo_later: "आप इसे कभी भी प्रोफ़ाइल से जोड़ या बदल सकते हैं।",
     // Store-address step: one account covers every store under the same registration
     ob_multistore_title: "सभी स्टोर के लिए एक ही अकाउंट",
     ob_multistore_body: "क्या आपके कई स्टोर एक ही GST, Udyam या अन्य रजिस्ट्रेशन पर हैं? सभी स्टोर यहीं जोड़ें। हर स्टोर के लिए अलग साइनअप की ज़रूरत नहीं है।",
@@ -334,6 +346,12 @@ export const ONBOARDING_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     ob_congrats_cta_setup: 'सदस्यता सेट करें',
   },
   kn: {
+    // Store-logo step (optional)
+    ob_logo_title: "ನಿಮ್ಮ ಸ್ಟೋರ್ ಲೋಗೋ ಸೇರಿಸಿ",
+    ob_logo_sub: "ಗ್ರಾಹಕರು ನಿಮ್ಮ ಡೀಲ್‌ಗಳು ಮತ್ತು ಸ್ಟೋರ್ ಹೆಸರಿನ ಜೊತೆಗೆ ನಿಮ್ಮ ಲೋಗೋ ನೋಡುತ್ತಾರೆ.",
+    ob_logo_optional: "ಐಚ್ಛಿಕ",
+    ob_logo_skip: "ಈಗ ಬಿಟ್ಟುಬಿಡಿ",
+    ob_logo_later: "ಪ್ರೊಫೈಲ್‌ನಿಂದ ಯಾವಾಗ ಬೇಕಾದರೂ ಸೇರಿಸಬಹುದು ಅಥವಾ ಬದಲಾಯಿಸಬಹುದು.",
     // Store-address step: one account covers every store under the same registration
     ob_multistore_title: "ಎಲ್ಲಾ ಸ್ಟೋರ್‌ಗಳಿಗೆ ಒಂದೇ ಖಾತೆ",
     ob_multistore_body: "ನಿಮ್ಮ ಹಲವು ಸ್ಟೋರ್‌ಗಳು ಒಂದೇ GST, Udyam ಅಥವಾ ಇತರ ನೋಂದಣಿಯಲ್ಲಿವೆಯೇ? ಎಲ್ಲವನ್ನೂ ಇಲ್ಲಿಯೇ ಸೇರಿಸಿ. ಪ್ರತಿ ಸ್ಟೋರ್‌ಗೆ ಮತ್ತೆ ಸೈನ್ ಅಪ್ ಮಾಡುವ ಅಗತ್ಯವಿಲ್ಲ.",
@@ -485,6 +503,12 @@ export const ONBOARDING_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     ob_congrats_cta_setup: 'ಚಂದಾದಾರಿಕೆಯನ್ನು ಹೊಂದಿಸಿ',
   },
   ta: {
+    // Store-logo step (optional)
+    ob_logo_title: "உங்கள் கடை லோகோவைச் சேர்க்கவும்",
+    ob_logo_sub: "உங்கள் டீல்கள் மற்றும் கடைப் பெயருடன் வாடிக்கையாளர்கள் உங்கள் லோகோவைப் பார்ப்பார்கள்.",
+    ob_logo_optional: "விருப்பத்தேர்வு",
+    ob_logo_skip: "இப்போது தவிர்",
+    ob_logo_later: "சுயவிவரத்திலிருந்து எப்போது வேண்டுமானாலும் சேர்க்கலாம் அல்லது மாற்றலாம்.",
     // Store-address step: one account covers every store under the same registration
     ob_multistore_title: "எல்லா கடைகளுக்கும் ஒரே கணக்கு",
     ob_multistore_body: "உங்கள் பல கடைகள் ஒரே GST, Udyam அல்லது வேறு பதிவின் கீழ் உள்ளனவா? அனைத்தையும் இங்கேயே சேர்க்கவும். ஒவ்வொரு கடைக்கும் தனியாக பதிவு செய்யத் தேவையில்லை.",
@@ -636,6 +660,12 @@ export const ONBOARDING_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     ob_congrats_cta_setup: 'சந்தாவை அமைக்கவும்',
   },
   te: {
+    // Store-logo step (optional)
+    ob_logo_title: "మీ స్టోర్ లోగోను జోడించండి",
+    ob_logo_sub: "కస్టమర్లు మీ డీల్స్ మరియు స్టోర్ పేరుతో పాటు మీ లోగోను చూస్తారు.",
+    ob_logo_optional: "ఐచ్ఛికం",
+    ob_logo_skip: "ఇప్పుడు దాటవేయి",
+    ob_logo_later: "ప్రొఫైల్ నుండి ఎప్పుడైనా జోడించవచ్చు లేదా మార్చవచ్చు.",
     // Store-address step: one account covers every store under the same registration
     ob_multistore_title: "అన్ని స్టోర్లకు ఒకే ఖాతా",
     ob_multistore_body: "మీ అనేక స్టోర్లు ఒకే GST, Udyam లేదా ఇతర రిజిస్ట్రేషన్ కింద ఉన్నాయా? అన్నింటినీ ఇక్కడే జోడించండి. ప్రతి స్టోర్‌కి మళ్ళీ సైన్ అప్ చేయాల్సిన అవసరం లేదు.",
@@ -787,6 +817,12 @@ export const ONBOARDING_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     ob_congrats_cta_setup: 'సబ్‌స్క్రిప్షన్‌ను సెటప్ చేయండి',
   },
   ml: {
+    // Store-logo step (optional)
+    ob_logo_title: "നിങ്ങളുടെ സ്റ്റോർ ലോഗോ ചേർക്കുക",
+    ob_logo_sub: "നിങ്ങളുടെ ഡീലുകൾക്കും സ്റ്റോർ പേരിനുമൊപ്പം ഉപഭോക്താക്കൾ നിങ്ങളുടെ ലോഗോ കാണും.",
+    ob_logo_optional: "ഓപ്ഷണൽ",
+    ob_logo_skip: "ഇപ്പോൾ ഒഴിവാക്കുക",
+    ob_logo_later: "പ്രൊഫൈലിൽ നിന്ന് എപ്പോൾ വേണമെങ്കിലും ചേർക്കാം അല്ലെങ്കിൽ മാറ്റാം.",
     // Store-address step: one account covers every store under the same registration
     ob_multistore_title: "എല്ലാ സ്റ്റോറുകൾക്കും ഒരു അക്കൗണ്ട്",
     ob_multistore_body: "നിങ്ങളുടെ പല സ്റ്റോറുകളും ഒരേ GST, Udyam അല്ലെങ്കിൽ മറ്റ് രജിസ്ട്രേഷനിലാണോ? എല്ലാം ഇവിടെത്തന്നെ ചേർക്കുക. ഓരോ സ്റ്റോറിനും വീണ്ടും സൈൻ അപ്പ് ചെയ്യേണ്ടതില്ല.",
@@ -938,6 +974,12 @@ export const ONBOARDING_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     ob_congrats_cta_setup: 'സബ്‌സ്ക്രിപ്ഷൻ സജ്ജീകരിക്കുക',
   },
   bn: {
+    // Store-logo step (optional)
+    ob_logo_title: "আপনার স্টোরের লোগো যোগ করুন",
+    ob_logo_sub: "গ্রাহকরা আপনার ডিল ও স্টোরের নামের পাশে আপনার লোগো দেখবেন।",
+    ob_logo_optional: "ঐচ্ছিক",
+    ob_logo_skip: "এখন এড়িয়ে যান",
+    ob_logo_later: "প্রোফাইল থেকে যেকোনো সময় যোগ বা পরিবর্তন করতে পারবেন।",
     // Store-address step: one account covers every store under the same registration
     ob_multistore_title: "সব স্টোরের জন্য একটিই অ্যাকাউন্ট",
     ob_multistore_body: "আপনার একাধিক স্টোর কি একই GST, Udyam বা অন্য রেজিস্ট্রেশনের অধীনে? সবগুলো এখানেই যোগ করুন। প্রতিটি স্টোরের জন্য আলাদা সাইন আপ করার দরকার নেই।",
@@ -1089,6 +1131,12 @@ export const ONBOARDING_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     ob_congrats_cta_setup: 'সাবস্ক্রিপশন সেট আপ করুন',
   },
   mr: {
+    // Store-logo step (optional)
+    ob_logo_title: "तुमच्या स्टोअरचा लोगो जोडा",
+    ob_logo_sub: "ग्राहक तुमच्या डील्स आणि स्टोअरच्या नावासोबत तुमचा लोगो पाहतील.",
+    ob_logo_optional: "ऐच्छिक",
+    ob_logo_skip: "आता वगळा",
+    ob_logo_later: "तुम्ही तो कधीही प्रोफाइलमधून जोडू किंवा बदलू शकता.",
     // Store-address step: one account covers every store under the same registration
     ob_multistore_title: "सर्व स्टोअरसाठी एकच खाते",
     ob_multistore_body: "तुमची अनेक स्टोअर्स एकाच GST, Udyam किंवा इतर नोंदणीखाली आहेत का? ती सर्व इथेच जोडा. प्रत्येक स्टोअरसाठी पुन्हा साइन अप करण्याची गरज नाही.",
@@ -1240,6 +1288,12 @@ export const ONBOARDING_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     ob_congrats_cta_setup: 'सदस्यता सेट करा',
   },
   gu: {
+    // Store-logo step (optional)
+    ob_logo_title: "તમારા સ્ટોરનો લોગો ઉમેરો",
+    ob_logo_sub: "ગ્રાહકો તમારી ડીલ્સ અને સ્ટોરના નામ સાથે તમારો લોગો જોશે.",
+    ob_logo_optional: "વૈકલ્પિક",
+    ob_logo_skip: "હમણાં છોડો",
+    ob_logo_later: "તમે તેને ગમે ત્યારે પ્રોફાઇલમાંથી ઉમેરી કે બદલી શકો છો.",
     // Store-address step: one account covers every store under the same registration
     ob_multistore_title: "બધા સ્ટોર માટે એક જ એકાઉન્ટ",
     ob_multistore_body: "શું તમારા ઘણા સ્ટોર એક જ GST, Udyam કે અન્ય નોંધણી હેઠળ છે? બધા અહીં જ ઉમેરો. દરેક સ્ટોર માટે ફરી સાઇન અપ કરવાની જરૂર નથી.",
