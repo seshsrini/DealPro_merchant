@@ -163,7 +163,7 @@ const StorefrontScene: React.FC<{ dark: boolean }> = ({ dark }) => (
   </svg>
 );
 
-/* ── Slide 2: coupon QR scanned at the counter ───────────────────────────── */
+/* ── Slide 2: walk-in customers scan the store QR and get DealFynd (consumer acquisition) ── */
 const QR_N = 11;
 const qrOn = (i: number, j: number) => {
   const inFinder = (a: number, b: number) => a < 4 && b < 4;
@@ -221,7 +221,12 @@ const ScanScene: React.FC<{ dark: boolean }> = ({ dark }) => {
         <path key={k} d={`M${x} ${y + 10 * sy}V${y}H${x + 10 * sx}`} fill="none" stroke={C.violet} strokeWidth="3" strokeLinecap="round" />
       ))}
 
-      {/* Scan beam between phone and QR */}
+      {/* "Scan to get the app" tab under the store QR */}
+      <rect x="250" y="153" width="44" height="11" rx="5.5" fill={C.violet} />
+      <path d="M262 155.5v5M259.5 158.5l2.5 2.5 2.5-2.5" fill="none" stroke={C.white} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="268" y="157" width="20" height="3" rx="1.5" fill={C.white} opacity="0.85" />
+
+      {/* Scan beam: the store QR sends the app to the customer's phone */}
       <path className="wc-dash" d="M170 104C192 96 206 100 226 108" fill="none" stroke={C.violetLight} strokeWidth="2.5" strokeDasharray="3 7" strokeLinecap="round" />
 
       {/* Phone */}
@@ -230,37 +235,46 @@ const ScanScene: React.FC<{ dark: boolean }> = ({ dark }) => {
           <rect x="62" y="32" width="100" height="174" rx="18" fill={C.ink} />
           <rect x="68" y="42" width="88" height="156" rx="12" fill="url(#wc2-screen)" />
           <rect x="98" y="46" width="28" height="5" rx="2.5" fill={C.ink} />
-          <rect x="78" y="58" width="34" height="5" rx="2.5" fill={C.white} opacity="0.55" />
-          <circle cx="144" cy="60.5" r="4" fill={C.yellow} />
-          {/* Viewfinder */}
-          <rect x="86" y="76" width="52" height="52" rx="6" fill={C.white} opacity="0.12" />
-          {[[84, 74, 1, 1], [140, 74, -1, 1], [84, 130, 1, -1], [140, 130, -1, -1]].map(([x, y, sx, sy], k) => (
-            <path key={k} d={`M${x} ${y + 11 * sy}V${y}H${x + 11 * sx}`} fill="none" stroke={C.white} strokeWidth="3" strokeLinecap="round" />
+          {/* The customer's DealFynd app, freshly installed from the store QR: your offers, on their phone */}
+          <rect x="76" y="55" width="11" height="11" rx="3" fill={C.yellow} />
+          <path d="M79 59h5l-.5 5h-4z" fill={C.ink} />
+          <rect x="91" y="58" width="34" height="5" rx="2.5" fill={C.white} opacity="0.7" />
+          <circle cx="146" cy="60.5" r="3.5" fill={C.white} opacity="0.5" />
+          {[
+            { y: 74, thumb: C.amber, chip: '20%', mine: true },
+            { y: 107, thumb: C.rose, chip: '1+1', mine: false },
+            { y: 140, thumb: C.green, chip: '50%', mine: false },
+          ].map((d, k) => (
+            <g key={k} className="wc-in" style={{ animationDelay: `${250 + k * 180}ms`, transformOrigin: `112px ${d.y + 14}px`, transformBox: 'view-box' }}>
+              <rect x="74" y={d.y} width="76" height="28" rx="6" fill={C.white} stroke={d.mine ? C.yellow : 'none'} strokeWidth="2.2" />
+              <rect x="78" y={d.y + 4} width="20" height="20" rx="4" fill={d.thumb} />
+              <path d={`M82 ${d.y + 12}h12v9h-12z`} fill={C.white} opacity="0.85" />
+              <path d={`M81 ${d.y + 12}h14l-2-4h-10z`} fill={C.white} />
+              <rect x="102" y={d.y + 7} width="30" height="4" rx="2" fill={C.ink} opacity="0.75" />
+              <rect x="102" y={d.y + 16} width="18" height="3.5" rx="1.75" fill="#CBD5E1" />
+              <rect x="124" y={d.y + 13} width="22" height="11" rx="5.5" fill={C.rose} />
+              <text x="135" y={d.y + 21} textAnchor="middle" fontSize="7" fontWeight="900" fill={C.white} fontFamily="Inter, system-ui, sans-serif">{d.chip}</text>
+            </g>
           ))}
-          <g opacity="0.55">
-            <rect x="95" y="85" width="12" height="12" rx="2" fill={C.white} />
-            <rect x="117" y="85" width="12" height="12" rx="2" fill={C.white} />
-            <rect x="95" y="107" width="12" height="12" rx="2" fill={C.white} />
-            <rect x="117" y="109" width="5" height="5" fill={C.white} />
-            <rect x="124" y="114" width="5" height="5" fill={C.white} />
+          {/* Installed */}
+          <g className="wc-pop-once" style={{ transformOrigin: '112px 184px', transformBox: 'view-box', animationDelay: '900ms' }}>
+            <circle cx="112" cy="184" r="10" fill={C.green} />
+            <path d="M112 178.5v8M108 183l4 4 4-4" fill="none" stroke={C.white} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           </g>
-          <rect className="wc-scan" x="88" y="80" width="48" height="3" rx="1.5" fill={C.yellow} style={{ filter: 'drop-shadow(0 0 4px rgba(250,204,21,.9))' }} />
-          {/* Verified */}
-          <g className="wc-pop" style={{ transformOrigin: '112px 158px', transformBox: 'view-box' }}>
-            <circle cx="112" cy="158" r="15" fill={C.green} />
-            <path d="M105 158.5l5 5 9-10" fill="none" stroke={C.white} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-          </g>
-          <rect x="88" y="180" width="48" height="5" rx="2.5" fill={C.white} opacity="0.35" />
         </g>
       </g>
 
-      {/* Floating coupon */}
+      {/* "New offer nearby" notification: they hear about your deals without walking in */}
       <g className="wc-float-slow">
-        <g transform="rotate(10 186 34)">
-          <path d="M144 20h88v9a5 5 0 0 0 0 10v9h-88v-9a5 5 0 0 0 0-10z" fill={C.rose} />
-          <path d="M162 23v22" stroke={C.white} strokeWidth="1.4" strokeDasharray="2 3" opacity="0.7" />
-          <circle cx="153" cy="34" r="3" fill={C.white} opacity="0.9" />
-          <text x="197" y="38.5" textAnchor="middle" fontSize="11.5" fontWeight="900" fill={C.white} fontFamily="Inter, system-ui, sans-serif">20% OFF</text>
+        <g className="wc-pop-once" style={{ transformOrigin: '196px 28px', transformBox: 'view-box', animationDelay: '1300ms' }}>
+          <rect x="146" y="12" width="104" height="32" rx="16" fill={C.white} stroke="#EDE9FE" strokeWidth="1.5" style={{ filter: 'drop-shadow(0 6px 10px rgba(76,29,149,.18))' }} />
+          <circle cx="163" cy="28" r="10" fill={C.violet} />
+          <path d="M159 31.5h8l-1.2-1.6v-3.4a2.8 2.8 0 0 0-5.6 0v3.4z M161.8 32.8a1.2 1.2 0 0 0 2.4 0" fill={C.white} />
+          <circle cx="169.5" cy="21" r="3" fill={C.rose} stroke={C.white} strokeWidth="1.2" />
+          <rect x="179" y="21" width="40" height="4.5" rx="2.25" fill={C.ink} opacity="0.75" />
+          <rect x="179" y="30" width="28" height="4" rx="2" fill="#CBD5E1" />
+          <rect x="224" y="21" width="18" height="13" rx="6.5" fill={C.rose} />
+          <text x="233" y="30.5" textAnchor="middle" fontSize="8" fontWeight="900" fill={C.white} fontFamily="Inter, system-ui, sans-serif">%</text>
         </g>
       </g>
 
@@ -352,8 +366,10 @@ interface WelcomeCarouselProps {
 }
 
 export const WelcomeCarousel: React.FC<WelcomeCarouselProps> = ({ userId, theme, onClose, startAt = 0 }) => {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const dark = theme === 'dark';
+  // Wide letter-spacing suits Latin caps but breaks Indic scripts apart.
+  const kickerTracking = locale === 'en' ? 'uppercase tracking-[0.16em]' : 'tracking-normal';
   const [index, setIndex] = useState(startAt);
   const [drag, setDrag] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -427,7 +443,7 @@ export const WelcomeCarousel: React.FC<WelcomeCarouselProps> = ({ userId, theme,
         {text}
       </span>
     ) : (
-      <span className={`inline bg-[linear-gradient(transparent_58%,#FDE047_58%,#FDE047_92%,transparent_92%)] px-1 ${dark ? 'text-white' : 'text-violet-700'}`}>
+      <span className={`inline px-1 ${dark ? 'bg-[linear-gradient(transparent_58%,#7C3AED_58%,#7C3AED_92%,transparent_92%)] text-amber-300' : 'bg-[linear-gradient(transparent_58%,#FDE047_58%,#FDE047_92%,transparent_92%)] text-violet-700'}`}>
         {text}
       </span>
     );
@@ -516,7 +532,7 @@ export const WelcomeCarousel: React.FC<WelcomeCarouselProps> = ({ userId, theme,
                     <s.Scene dark={dark} />
                   </div>
                   <div className="px-6 pb-1 pt-5 text-center">
-                    <p className="wc-text inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-violet-500" style={{ animationDelay: '60ms' }}>
+                    <p className={`wc-text inline-flex items-center gap-1.5 text-[11px] font-bold ${kickerTracking} text-violet-500`} style={{ animationDelay: '60ms' }}>
                       <Sparkles className="h-3.5 w-3.5 text-amber-400" />
                       {t(`welcome_${s.key}_kicker`)}
                     </p>
