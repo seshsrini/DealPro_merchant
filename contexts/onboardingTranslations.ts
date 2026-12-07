@@ -15,6 +15,10 @@ import { Locale } from '../types';
  */
 export const ONBOARDING_TRANSLATIONS: Record<Locale, Record<string, string>> = {
   en: {
+    // Store-address step: one account covers every store under the same registration
+    ob_multistore_title: "One account for all your stores",
+    ob_multistore_body: "Have several stores under the same GST, Udyam or other registration? Add them all here. No need to sign up again for each store.",
+    ob_multistore_ok: "OK, got it",
     // Shared
     ob_back: 'Back',
     ob_continue: 'Continue',
@@ -174,6 +178,10 @@ export const ONBOARDING_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     ob_congrats_cta_setup: 'Set up subscription',
   },
   hi: {
+    // Store-address step: one account covers every store under the same registration
+    ob_multistore_title: "सभी स्टोर के लिए एक ही अकाउंट",
+    ob_multistore_body: "क्या आपके कई स्टोर एक ही GST, Udyam या अन्य रजिस्ट्रेशन पर हैं? सभी स्टोर यहीं जोड़ें। हर स्टोर के लिए अलग साइनअप की ज़रूरत नहीं है।",
+    ob_multistore_ok: "ठीक है",
     ob_back: 'वापस',
     ob_continue: 'जारी रखें',
     ob_welcome_title: 'DealFynd में आपका स्वागत है!',
@@ -316,6 +324,10 @@ export const ONBOARDING_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     ob_congrats_cta_setup: 'सदस्यता सेट करें',
   },
   kn: {
+    // Store-address step: one account covers every store under the same registration
+    ob_multistore_title: "ಎಲ್ಲಾ ಸ್ಟೋರ್‌ಗಳಿಗೆ ಒಂದೇ ಖಾತೆ",
+    ob_multistore_body: "ನಿಮ್ಮ ಹಲವು ಸ್ಟೋರ್‌ಗಳು ಒಂದೇ GST, Udyam ಅಥವಾ ಇತರ ನೋಂದಣಿಯಲ್ಲಿವೆಯೇ? ಎಲ್ಲವನ್ನೂ ಇಲ್ಲಿಯೇ ಸೇರಿಸಿ. ಪ್ರತಿ ಸ್ಟೋರ್‌ಗೆ ಮತ್ತೆ ಸೈನ್ ಅಪ್ ಮಾಡುವ ಅಗತ್ಯವಿಲ್ಲ.",
+    ob_multistore_ok: "ಸರಿ",
     ob_back: 'ಹಿಂದೆ',
     ob_continue: 'ಮುಂದುವರಿಸಿ',
     ob_welcome_title: 'DealFynd ಗೆ ಸ್ವಾಗತ!',
@@ -458,6 +470,10 @@ export const ONBOARDING_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     ob_congrats_cta_setup: 'ಚಂದಾದಾರಿಕೆಯನ್ನು ಹೊಂದಿಸಿ',
   },
   ta: {
+    // Store-address step: one account covers every store under the same registration
+    ob_multistore_title: "எல்லா கடைகளுக்கும் ஒரே கணக்கு",
+    ob_multistore_body: "உங்கள் பல கடைகள் ஒரே GST, Udyam அல்லது வேறு பதிவின் கீழ் உள்ளனவா? அனைத்தையும் இங்கேயே சேர்க்கவும். ஒவ்வொரு கடைக்கும் தனியாக பதிவு செய்யத் தேவையில்லை.",
+    ob_multistore_ok: "சரி",
     ob_back: 'பின்',
     ob_continue: 'தொடரவும்',
     ob_welcome_title: 'DealFynd க்கு வரவேற்கிறோம்!',
@@ -600,6 +616,10 @@ export const ONBOARDING_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     ob_congrats_cta_setup: 'சந்தாவை அமைக்கவும்',
   },
   te: {
+    // Store-address step: one account covers every store under the same registration
+    ob_multistore_title: "అన్ని స్టోర్లకు ఒకే ఖాతా",
+    ob_multistore_body: "మీ అనేక స్టోర్లు ఒకే GST, Udyam లేదా ఇతర రిజిస్ట్రేషన్ కింద ఉన్నాయా? అన్నింటినీ ఇక్కడే జోడించండి. ప్రతి స్టోర్‌కి మళ్ళీ సైన్ అప్ చేయాల్సిన అవసరం లేదు.",
+    ob_multistore_ok: "సరే",
     ob_back: 'వెనుకకు',
     ob_continue: 'కొనసాగించు',
     ob_welcome_title: 'DealFynd కు స్వాగతం!',
@@ -742,6 +762,10 @@ export const ONBOARDING_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     ob_congrats_cta_setup: 'సబ్‌స్క్రిప్షన్‌ను సెటప్ చేయండి',
   },
   ml: {
+    // Store-address step: one account covers every store under the same registration
+    ob_multistore_title: "എല്ലാ സ്റ്റോറുകൾക്കും ഒരു അക്കൗണ്ട്",
+    ob_multistore_body: "നിങ്ങളുടെ പല സ്റ്റോറുകളും ഒരേ GST, Udyam അല്ലെങ്കിൽ മറ്റ് രജിസ്ട്രേഷനിലാണോ? എല്ലാം ഇവിടെത്തന്നെ ചേർക്കുക. ഓരോ സ്റ്റോറിനും വീണ്ടും സൈൻ അപ്പ് ചെയ്യേണ്ടതില്ല.",
+    ob_multistore_ok: "ശരി",
     ob_back: 'തിരികെ',
     ob_continue: 'തുടരുക',
     ob_welcome_title: 'DealFynd-യിലേക്ക് സ്വാഗതം!',
@@ -884,6 +908,10 @@ export const ONBOARDING_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     ob_congrats_cta_setup: 'സബ്‌സ്ക്രിപ്ഷൻ സജ്ജീകരിക്കുക',
   },
   bn: {
+    // Store-address step: one account covers every store under the same registration
+    ob_multistore_title: "সব স্টোরের জন্য একটিই অ্যাকাউন্ট",
+    ob_multistore_body: "আপনার একাধিক স্টোর কি একই GST, Udyam বা অন্য রেজিস্ট্রেশনের অধীনে? সবগুলো এখানেই যোগ করুন। প্রতিটি স্টোরের জন্য আলাদা সাইন আপ করার দরকার নেই।",
+    ob_multistore_ok: "ঠিক আছে",
     ob_back: 'পিছনে',
     ob_continue: 'চালিয়ে যান',
     ob_welcome_title: 'DealFynd-তে স্বাগতম!',
@@ -1026,6 +1054,10 @@ export const ONBOARDING_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     ob_congrats_cta_setup: 'সাবস্ক্রিপশন সেট আপ করুন',
   },
   mr: {
+    // Store-address step: one account covers every store under the same registration
+    ob_multistore_title: "सर्व स्टोअरसाठी एकच खाते",
+    ob_multistore_body: "तुमची अनेक स्टोअर्स एकाच GST, Udyam किंवा इतर नोंदणीखाली आहेत का? ती सर्व इथेच जोडा. प्रत्येक स्टोअरसाठी पुन्हा साइन अप करण्याची गरज नाही.",
+    ob_multistore_ok: "ठीक आहे",
     ob_back: 'मागे',
     ob_continue: 'सुरू ठेवा',
     ob_welcome_title: 'DealFynd मध्ये आपले स्वागत आहे!',
@@ -1168,6 +1200,10 @@ export const ONBOARDING_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     ob_congrats_cta_setup: 'सदस्यता सेट करा',
   },
   gu: {
+    // Store-address step: one account covers every store under the same registration
+    ob_multistore_title: "બધા સ્ટોર માટે એક જ એકાઉન્ટ",
+    ob_multistore_body: "શું તમારા ઘણા સ્ટોર એક જ GST, Udyam કે અન્ય નોંધણી હેઠળ છે? બધા અહીં જ ઉમેરો. દરેક સ્ટોર માટે ફરી સાઇન અપ કરવાની જરૂર નથી.",
+    ob_multistore_ok: "ઠીક છે",
     ob_back: 'પાછળ',
     ob_continue: 'ચાલુ રાખો',
     ob_welcome_title: 'DealFynd માં આપનું સ્વાગત છે!',

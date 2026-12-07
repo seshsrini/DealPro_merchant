@@ -30,6 +30,7 @@ import { StepSubscription } from './components/merchant-onboarding/StepSubscript
 import { StepPayment } from './components/merchant-onboarding/StepPayment';
 import { StepCongrats } from './components/merchant-onboarding/StepCongrats';
 import { markWelcomePending } from './components/WelcomeCarousel';
+import { MultiStoreNotice } from './components/merchant-onboarding/MultiStoreNotice';
 import { signupMissing, hasAddressDetail, hasBusinessDocument, BUSINESS_DOC_COLUMN } from './components/merchant-onboarding/signupValidation';
 
 // --- Types ---
@@ -163,6 +164,21 @@ export const MerchantOnboarding: React.FC<MerchantOnboardingProps> = ({
   useEffect(() => {
     if (currentStep === 12 && user.id) markWelcomePending(user.id);
   }, [currentStep, user.id]);
+
+  // First arrival on the store-address step: tell them every store under the same GST / Udyam /
+  // other registration goes under this one account (some were signing up once per store).
+  // Shown once per merchant; OK acknowledges it.
+  const MULTISTORE_KEY = `dealfynd_multistore_notice_${user.id}`;
+  const [showMultiStore, setShowMultiStore] = useState(false);
+  useEffect(() => {
+    if (currentStep !== 4 || hasExistingStores) return;
+    try { if (localStorage.getItem(MULTISTORE_KEY) === 'true') return; } catch { /* show it */ }
+    setShowMultiStore(true);
+  }, [currentStep, hasExistingStores, MULTISTORE_KEY]);
+  const ackMultiStore = useCallback(() => {
+    try { localStorage.setItem(MULTISTORE_KEY, 'true'); } catch { /* ignore */ }
+    setShowMultiStore(false);
+  }, [MULTISTORE_KEY]);
 
   // On mount: pre-fill wizard from existing profile data and skip to first missing step
   useEffect(() => {
@@ -849,6 +865,7 @@ export const MerchantOnboarding: React.FC<MerchantOnboardingProps> = ({
           </div>
         </div>
       </div>
+      {showMultiStore && currentStep === 4 && <MultiStoreNotice theme={theme} onOk={ackMultiStore} />}
     </div>
   );
 };
