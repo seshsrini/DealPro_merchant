@@ -21,6 +21,8 @@ import { StepReview } from './components/campaign-wizard/StepReview';
 import { StepBuyGetFree, FreeGiftItem, emptyGift } from './components/campaign-wizard/StepBuyGetFree';
 import { StepTrustBadges } from './components/campaign-wizard/StepTrustBadges';
 import { StepBannerPlacement } from './components/campaign-wizard/StepBannerPlacement';
+import { StepAiPoster } from './components/campaign-wizard/StepAiPoster';
+import { readWizardAiMode, clearWizardAiMode, isAiPosterName } from './services/dealPosterService';
 
 // --- Types ---
 interface WizardState {
@@ -51,6 +53,10 @@ interface WizardState {
   // re-publish after an error / close-reopen reuses it and the server dedupes
   // instead of creating a duplicate.
   clientDedupKey: string;
+  // "Create with AI": URL of the AI poster used as the cover, and the deal details it was made from
+  // (heading|offer|description|dates) — when those change the poster must be made again.
+  aiPosterUrl: string | null;
+  aiPosterFacts: string;
 }
 
 type WizardAction =
@@ -86,6 +92,8 @@ const initialState: WizardState = {
   originalImageFile: null,
   bannerPlacement: 'auto',
   clientDedupKey: '',
+  aiPosterUrl: null,
+  aiPosterFacts: '',
 };
 
 function wizardReducer(state: WizardState, action: WizardAction): WizardState {
@@ -111,10 +119,16 @@ function wizardReducer(state: WizardState, action: WizardAction): WizardState {
 }
 
 // --- Step sequences ---
-type StepKind = 'store' | 'template' | 'image' | 'freeGifts' | 'heading' | 'offer' | 'description' | 'badges' | 'bannerPlacement' | 'startDate' | 'endDate' | 'review';
+type StepKind = 'store' | 'template' | 'image' | 'freeGifts' | 'heading' | 'offer' | 'description' | 'badges' | 'bannerPlacement' | 'startDate' | 'endDate' | 'aiPoster' | 'review';
 
 const NORMAL_STEPS: StepKind[] = ['store', 'template', 'image', 'heading', 'offer', 'description', 'badges', 'bannerPlacement', 'startDate', 'endDate', 'review'];
 const BUY_GET_FREE_STEPS: StepKind[] = ['store', 'template', 'image', 'freeGifts', 'heading', 'offer', 'description', 'badges', 'bannerPlacement', 'startDate', 'endDate', 'review'];
+
+// "Create with AI": no template, badges or banner layout — the AI designs the whole poster from these details.
+const AI_STEPS: StepKind[] = ['store', 'image', 'heading', 'offer', 'description', 'startDate', 'endDate', 'aiPoster', 'review'];
+const AI_LABELS = ['Store', 'Photos', 'Heading', 'Offer', 'Description', 'Start', 'End', 'Poster', 'Review'];
+const posterFacts = (st: { dealHeading: string; offerValue: string; description: string; startDate: string; endDate: string }) =>
+  [st.dealHeading, st.offerValue, st.description, st.startDate, st.endDate].map((v) => (v || '').trim()).join('|');
 
 const NORMAL_LABELS = ['Store', 'Template', 'Image', 'Heading', 'Offer', 'Description', 'Badges', 'Layout', 'Start', 'End', 'Review'];
 const BUY_GET_FREE_LABELS = ['Store', 'Template', 'Image', 'Gifts', 'Heading', 'Offer', 'Description', 'Badges', 'Layout', 'Start', 'End', 'Review'];
@@ -156,10 +170,13 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
 
   // "Buy & Get Free Gift" special template mode
   const [isBuyGetFreeMode, setIsBuyGetFreeMode] = useState(false);
+  // "Create with AI" mode — chosen on the New Deal chooser (never for edits).
+  const [isAiMode, setIsAiMode] = useState<boolean>(() => !editDealId && readWizardAiMode());
+  useEffect(() => { clearWizardAiMode(); }, []);
 
   // Dynamic step sequence
-  const steps = useMemo(() => isBuyGetFreeMode ? BUY_GET_FREE_STEPS : NORMAL_STEPS, [isBuyGetFreeMode]);
-  const stepLabels = useMemo(() => isBuyGetFreeMode ? BUY_GET_FREE_LABELS : NORMAL_LABELS, [isBuyGetFreeMode]);
+  const steps = useMemo(() => isAiMode ? AI_STEPS : isBuyGetFreeMode ? BUY_GET_FREE_STEPS : NORMAL_STEPS, [isAiMode, isBuyGetFreeMode]);
+  const stepLabels = useMemo(() => isAiMode ? AI_LABELS : isBuyGetFreeMode ? BUY_GET_FREE_LABELS : NORMAL_LABELS, [isAiMode, isBuyGetFreeMode]);
   const totalSteps = steps.length;
 
   // Build edit step map for StepReview
@@ -270,6 +287,7 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
             imagePriceOverlays: ((deal as any).image_price_overlays || {}) as Record<number, { discountPct: string; offerPrice: string }>,
             trustBadgeIds: (deal as any).trust_badges || [],
             freeGifts,
+            skipBannerGeneration: isAiPosterName(deal.image_name),
           },
         });
         console.log('[CampaignWizard] Pre-populated from deal:', editDealId);
@@ -338,11 +356,12 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
           if (draft && draft.dealHeading !== undefined) {
             const wasBuyGetFree = draft._isBuyGetFreeMode || (draft.freeGifts && draft.freeGifts.some((g: any) => g.imageUrl || g.name));
             if (wasBuyGetFree) setIsBuyGetFreeMode(true);
+            setIsAiMode(!!draft._isAiMode);
             dispatch({ type: 'RESTORE_DRAFT', draft });
             const savedStep = localStorage.getItem(DRAFT_KEY + '_step');
             if (savedStep) {
               const step = parseInt(savedStep);
-              const maxSteps = wasBuyGetFree ? BUY_GET_FREE_STEPS.length : NORMAL_STEPS.length;
+              const maxSteps = draft._isAiMode ? AI_STEPS.length : wasBuyGetFree ? BUY_GET_FREE_STEPS.length : NORMAL_STEPS.length;
               if (step >= 0 && step < maxSteps) setCurrentStep(step);
             }
             console.log('[CampaignWizard] Draft restored from localStorage, buyGetFreeMode:', wasBuyGetFree);
@@ -357,6 +376,8 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
     if (!resumePromptDraft) return;
     const d = resumePromptDraft;
     if (d.is_buy_get_free) setIsBuyGetFreeMode(true);
+    const resumeAi = !!d.payload?._isAiMode;
+    setIsAiMode(resumeAi);
     // Hydrate wizard state from the persisted payload + the image URLs from the
     // dedicated columns (URLs are NOT in the payload — they're top-level on the row).
     const draftPayload: Partial<WizardState> = {
@@ -366,7 +387,7 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
       additionalImageUrls: d.additional_image_urls.length > 0 ? d.additional_image_urls : (d.payload?.additionalImageUrls || []),
     };
     dispatch({ type: 'RESTORE_DRAFT', draft: draftPayload });
-    const maxSteps = d.is_buy_get_free ? BUY_GET_FREE_STEPS.length : NORMAL_STEPS.length;
+    const maxSteps = resumeAi ? AI_STEPS.length : d.is_buy_get_free ? BUY_GET_FREE_STEPS.length : NORMAL_STEPS.length;
     setCurrentStep(Math.min(Math.max(d.current_step, 0), maxSteps - 1));
     setResumePromptDraft(null);
     console.log('[CampaignWizard] Resumed server draft from', d.updated_at);
@@ -409,7 +430,7 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
       const serializableGifts = state.freeGifts.map(g => ({
         imageFile: null, imageUrl: g.imageUrl, name: g.name,
       }));
-      const serializableState = { ...serializable, freeGifts: serializableGifts, _isBuyGetFreeMode: isBuyGetFreeMode };
+      const serializableState = { ...serializable, freeGifts: serializableGifts, _isBuyGetFreeMode: isBuyGetFreeMode, _isAiMode: isAiMode };
 
       // localStorage (instant, offline-safe)
       localStorage.setItem(DRAFT_KEY, JSON.stringify(serializableState));
@@ -428,7 +449,7 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
         free_gift_image_urls: giftUrls,
       });
     } catch {}
-  }, [DRAFT_KEY, state, currentStep, editDealId, isBuyGetFreeMode]);
+  }, [DRAFT_KEY, state, currentStep, editDealId, isBuyGetFreeMode, isAiMode]);
 
   // Navigation
   const goToStep = (newStep: number) => {
@@ -445,6 +466,12 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
     saveDraft();
     // If we jumped here from Review to edit a section, go back to Review
     if (returnToReview) {
+      // AI deal: if the merchant changed details the poster shows, design the poster again first.
+      const coverIsPoster = !state.selectedImageFile && state.existingThumbnail === state.aiPosterUrl;
+      if (isAiMode && state.aiPosterUrl && steps[currentStep] !== 'aiPoster' && (posterFacts(state) !== state.aiPosterFacts || !coverIsPoster)) {
+        goToStep(steps.indexOf('aiPoster'));
+        return;
+      }
       setReturnToReview(false);
       goToStep(totalSteps - 1); // Review is always the last step
       return;
@@ -810,6 +837,63 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
             theme={theme}
           />
         );
+      case 'aiPoster': {
+        // The merchant's own photos (never the poster itself) are the AI's reference images.
+        const cover = state.selectedImageFile || state.existingThumbnail;
+        const photos = [
+          ...(cover && cover !== state.aiPosterUrl ? [cover] : []),
+          ...state.additionalImageUrls,
+          ...state.additionalImageFiles,
+        ] as (File | string)[];
+        const coverIsPoster = !state.selectedImageFile && !!state.aiPosterUrl && state.existingThumbnail === state.aiPosterUrl;
+        const upToDate = coverIsPoster && posterFacts(state) === state.aiPosterFacts;
+        return (
+          <StepAiPoster
+            key={upToDate ? 'kept' : state.aiPosterFacts || 'new'}
+            merchantId={user.id}
+            storeId={state.selectedStoreId}
+            heading={state.dealHeading}
+            offer={state.offerValue}
+            description={state.description}
+            startDate={state.startDate}
+            endDate={state.endDate}
+            photos={photos}
+            currentPosterUrl={upToDate ? state.aiPosterUrl : null}
+            onApply={({ url, imageName }) => {
+              // First poster: the merchant's own cover photo moves into the gallery (if there is room),
+              // so shoppers still see the real product next to the poster.
+              if (!coverIsPoster) {
+                const total = 1 + state.additionalImageUrls.length + state.additionalImageFiles.length;
+                if (total < 5) {
+                  const shift = (at: number) => {
+                    const o: Record<number, { discountPct: string; offerPrice: string }> = {};
+                    for (const [k, v] of Object.entries(state.imagePriceOverlays || {})) o[Number(k) >= at ? Number(k) + 1 : Number(k)] = v;
+                    return o;
+                  };
+                  if (state.selectedImageFile) {
+                    dispatch({ type: 'SET_FIELD', field: 'imagePriceOverlays', value: shift(1 + state.additionalImageUrls.length) });
+                    dispatch({ type: 'SET_FIELD', field: 'additionalImageFiles', value: [state.selectedImageFile, ...state.additionalImageFiles] });
+                  } else if (state.existingThumbnail) {
+                    dispatch({ type: 'SET_FIELD', field: 'imagePriceOverlays', value: shift(1) });
+                    dispatch({ type: 'SET_FIELD', field: 'additionalImageUrls', value: [state.existingThumbnail, ...state.additionalImageUrls] });
+                  }
+                }
+              }
+              dispatch({ type: 'SET_FIELD', field: 'existingThumbnail', value: url });
+              dispatch({ type: 'SET_FIELD', field: 'existingImageName', value: imageName });
+              dispatch({ type: 'SET_FIELD', field: 'selectedImageFile', value: null });
+              dispatch({ type: 'SET_FIELD', field: 'originalImageFile', value: null });
+              dispatch({ type: 'SET_FIELD', field: 'skipBannerGeneration', value: true });
+              dispatch({ type: 'SET_FIELD', field: 'bannerPlacement', value: 'none' });
+              dispatch({ type: 'SET_FIELD', field: 'aiPosterUrl', value: url });
+              dispatch({ type: 'SET_FIELD', field: 'aiPosterFacts', value: posterFacts(state) });
+            }}
+            onNext={handleNext}
+            onBack={handleBack}
+            theme={theme}
+          />
+        );
+      }
       case 'review':
         return (
           <StepReview

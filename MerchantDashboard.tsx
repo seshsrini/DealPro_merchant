@@ -40,6 +40,8 @@ import {
 } from 'lucide-react';
 import { pickBadgeCornerForImage, BadgeCorner } from './utils/badgeCornerForImage';
 import { serviceWording } from './utils/homeCollection';
+import { NewDealChooser } from './components/NewDealChooser';
+import { setWizardAiMode } from './services/dealPosterService';
 import { POSTER_TEMPLATES, openDealPoster, buildPosterHtml, type PosterTemplate } from './utils/printDealPoster';
 import { renderPosterMiniMock } from './components/PosterMiniMock';
 
@@ -136,6 +138,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
   const isDark = theme === 'dark';
   const { t, getLocalizedText } = useTranslation();
   const [visible, setVisible] = useState(false);
+  const [showNewDealChooser, setShowNewDealChooser] = useState(false);
 
   // Seed from cache so the New Deal / DOTD gates reflect the LAST-KNOWN usage on
   // the very first render. Without this the state starts at 0/0 (limit unknown),
@@ -525,9 +528,16 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
               && campaignUsage.campaigns_limit > 0
               && campaignUsage.campaigns_limit > 0 && campaignUsage.campaigns_used >= campaignUsage.campaigns_limit;
             return (
+              <>
+              <NewDealChooser
+                open={showNewDealChooser}
+                onClose={() => setShowNewDealChooser(false)}
+                onChoose={(mode) => { setShowNewDealChooser(false); setWizardAiMode(mode === 'ai'); setDealIdToEdit(null); setView('campaign_wizard'); }}
+                theme={theme}
+              />
               <button
                 id="tour-new-deal"
-                onClick={() => { setDealIdToEdit(null); setView('campaign_wizard'); }}
+                onClick={() => setShowNewDealChooser(true)}
                 disabled={atCampaignLimit}
                 className={`group relative rounded-2xl p-4 flex flex-col gap-3 text-left transition-all overflow-hidden ${
                   atCampaignLimit
@@ -545,6 +555,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                   <p className={`text-[10px] mt-0.5 ${atCampaignLimit ? 'text-slate-100' : 'text-blue-100'}`}>{t('m_launch_campaign')}</p>
                 </div>
               </button>
+              </>
             );
           })()}
 
