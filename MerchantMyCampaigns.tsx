@@ -42,6 +42,8 @@ import { MediaLightbox } from './components/MediaLightbox';
 import { POSTER_TEMPLATES, openDealPoster, buildPosterHtml, type PosterTemplate } from './utils/printDealPoster';
 import { renderPosterMiniMock } from './components/PosterMiniMock';
 import { DealsLoader } from './components/DealsLoader';
+import { NewDealChooser } from './components/NewDealChooser';
+import { setWizardAiMode } from './services/dealPosterService';
 import { CustomerReviews } from './components/CustomerReviews';
 import { pickBadgeCornerForImage, BadgeCorner } from './utils/badgeCornerForImage';
 
@@ -366,9 +368,17 @@ export const MerchantMyCampaigns: React.FC<MerchantMyCampaignsProps> = ({
     setView('campaign_wizard');
   };
 
+  // Regular deals: ask first — Create with AI or Create Manually. Deal of the Day keeps its own wizard.
+  const [showNewDealChooser, setShowNewDealChooser] = useState(false);
   const handleNewDeal = () => {
     if (setDealIdToEdit) setDealIdToEdit(null);
-    setView(isDotdMode ? 'dotd_wizard' : 'campaign_wizard');
+    if (isDotdMode) { setView('dotd_wizard'); return; }
+    setShowNewDealChooser(true);
+  };
+  const handleChooseNewDeal = (mode: 'ai' | 'manual') => {
+    setShowNewDealChooser(false);
+    setWizardAiMode(mode === 'ai');
+    setView('campaign_wizard');
   };
 
   const updateRoiInput = (campaignId: string, field: string, value: number) => {
@@ -508,6 +518,8 @@ export const MerchantMyCampaigns: React.FC<MerchantMyCampaignsProps> = ({
           : 'bg-blue-600 border-blue-500 active:translate-y-0.5 active:shadow-none shadow-lg shadow-blue-600/30';
         const subTextClasses = isDotdMode ? 'text-amber-50' : 'text-blue-100';
         return (
+          <>
+          <NewDealChooser open={showNewDealChooser} onClose={() => setShowNewDealChooser(false)} onChoose={handleChooseNewDeal} theme={theme} />
           <button
             id="ctour-new-deal"
             onClick={handleNewDeal}
@@ -533,6 +545,7 @@ export const MerchantMyCampaigns: React.FC<MerchantMyCampaignsProps> = ({
               <ArrowLeft className="w-4 h-4 text-white rotate-180" />
             </div>
           </button>
+          </>
         );
       })()}
 
