@@ -8,6 +8,8 @@ export interface PosterRequest {
   description?: string;
   startDate?: string;
   endDate?: string;
+  /** Deal of the Day: its one date (the poster says "Only on <date>"). */
+  dealDate?: string;
   /** Merchant's product photos: Files (not yet uploaded) or URLs (already uploaded). Max 3 are sent. */
   photos: (File | string)[];
   /** Optional look the merchant asks for, e.g. "festive Diwali look". */
@@ -28,16 +30,17 @@ export interface PosterResult {
 export const AI_POSTER_MARK = 'ai-poster';
 export const isAiPosterName = (name?: string | null) => !!name && name.includes(AI_POSTER_MARK);
 
-// Wizard entry mode: the New Deal chooser sets it, CampaignWizard reads it once on mount.
-const MODE_KEY = 'dealfynd_campaign_wizard_mode';
-export const setWizardAiMode = (on: boolean) => {
-  try { on ? sessionStorage.setItem(MODE_KEY, 'ai') : sessionStorage.removeItem(MODE_KEY); } catch { /* ignore */ }
+// Wizard entry mode: the New Deal chooser sets it, the wizard (CampaignWizard or DotdWizard) reads it once on mount.
+export type WizardKind = 'deal' | 'dotd';
+const MODE_KEY: Record<WizardKind, string> = { deal: 'dealfynd_campaign_wizard_mode', dotd: 'dealfynd_dotd_wizard_mode' };
+export const setWizardAiMode = (on: boolean, kind: WizardKind = 'deal') => {
+  try { on ? sessionStorage.setItem(MODE_KEY[kind], 'ai') : sessionStorage.removeItem(MODE_KEY[kind]); } catch { /* ignore */ }
 };
 /** Read without clearing (React may run state initialisers twice); clear it with clearWizardAiMode() after mount. */
-export const readWizardAiMode = (): boolean => {
-  try { return sessionStorage.getItem(MODE_KEY) === 'ai'; } catch { return false; }
+export const readWizardAiMode = (kind: WizardKind = 'deal'): boolean => {
+  try { return sessionStorage.getItem(MODE_KEY[kind]) === 'ai'; } catch { return false; }
 };
-export const clearWizardAiMode = () => { try { sessionStorage.removeItem(MODE_KEY); } catch { /* ignore */ } };
+export const clearWizardAiMode = (kind: WizardKind = 'deal') => { try { sessionStorage.removeItem(MODE_KEY[kind]); } catch { /* ignore */ } };
 
 /** Downscale any photo to ≤1024px JPEG data URI (keeps the request small). */
 async function toDataUri(src: File | string, max = 1024): Promise<string | null> {
@@ -84,8 +87,8 @@ export async function generateDealPoster(r: PosterRequest): Promise<PosterResult
       heading: r.heading,
       offer: r.offer,
       description: r.description || '',
-      start_date: r.startDate || '',
-      end_date: r.endDate || '',
+      start_date: r.dealDate || r.startDate || '',
+      end_date: r.dealDate || r.endDate || '',
       photos,
       style: r.style || '',
       avoid: r.another ? ['previous'] : [],

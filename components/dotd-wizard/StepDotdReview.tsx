@@ -45,6 +45,8 @@ interface DotdWizardState {
   originalImageFile?: File | null;
   bannerPlacement?: BannerPlacement;
   clientDedupKey?: string;
+  // "Create with AI": the cover is the AI poster, which already carries all the text — never bake a banner on it.
+  skipBannerGeneration?: boolean;
 }
 
 interface StepDotdReviewProps {
@@ -171,7 +173,7 @@ export const StepDotdReview: React.FC<StepDotdReviewProps> = ({
   // Auto-generate promo banner on mount; re-runs when bannerPlacement changes (Layout step).
   const bakedForPlacementRef = useRef<BannerPlacement | null>(null);
   useEffect(() => {
-    if (!onUpdateMainImage) return;
+    if (!onUpdateMainImage || wizardState.skipBannerGeneration) return;
     const sourceFile = wizardState.selectedImageFile;
     const sourceUrl = wizardState.existingThumbnail;
     if (!sourceFile && !sourceUrl) return;
