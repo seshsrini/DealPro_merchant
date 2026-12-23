@@ -368,17 +368,16 @@ export const MerchantMyCampaigns: React.FC<MerchantMyCampaignsProps> = ({
     setView('campaign_wizard');
   };
 
-  // Regular deals: ask first — Create with AI or Create Manually. Deal of the Day keeps its own wizard.
+  // Ask first — Create with AI or Create Manually — for regular deals and Deal of the Day alike.
   const [showNewDealChooser, setShowNewDealChooser] = useState(false);
   const handleNewDeal = () => {
     if (setDealIdToEdit) setDealIdToEdit(null);
-    if (isDotdMode) { setView('dotd_wizard'); return; }
     setShowNewDealChooser(true);
   };
   const handleChooseNewDeal = (mode: 'ai' | 'manual') => {
     setShowNewDealChooser(false);
-    setWizardAiMode(mode === 'ai');
-    setView('campaign_wizard');
+    setWizardAiMode(mode === 'ai', isDotdMode ? 'dotd' : 'deal');
+    setView(isDotdMode ? 'dotd_wizard' : 'campaign_wizard');
   };
 
   const updateRoiInput = (campaignId: string, field: string, value: number) => {
@@ -519,7 +518,7 @@ export const MerchantMyCampaigns: React.FC<MerchantMyCampaignsProps> = ({
         const subTextClasses = isDotdMode ? 'text-amber-50' : 'text-blue-100';
         return (
           <>
-          <NewDealChooser open={showNewDealChooser} onClose={() => setShowNewDealChooser(false)} onChoose={handleChooseNewDeal} theme={theme} />
+          <NewDealChooser open={showNewDealChooser} onClose={() => setShowNewDealChooser(false)} onChoose={handleChooseNewDeal} theme={theme} dotd={isDotdMode} />
           <button
             id="ctour-new-deal"
             onClick={handleNewDeal}

@@ -22,6 +22,8 @@ import { StepDotdReview } from './components/dotd-wizard/StepDotdReview';
 import { StepTrustBadges } from './components/campaign-wizard/StepTrustBadges';
 import { StepBuyGetFree, FreeGiftItem, emptyGift } from './components/campaign-wizard/StepBuyGetFree';
 import { StepBannerPlacement } from './components/campaign-wizard/StepBannerPlacement';
+import { StepAiPoster } from './components/campaign-wizard/StepAiPoster';
+import { readWizardAiMode, clearWizardAiMode } from './services/dealPosterService';
 
 // --- Types ---
 interface DotdWizardState {
@@ -46,6 +48,12 @@ interface DotdWizardState {
   // Stable idempotency key for this in-flight DOTD (persisted in the draft) so a
   // re-publish after an error / close-reopen dedupes instead of duplicating.
   clientDedupKey: string;
+  // "Create with AI" (same as regular deals): URL of the AI poster used as the cover, the deal details it
+  // was made from (heading|offer|description|date) — when those change the poster must be made again —
+  // and no banner is ever baked over it.
+  aiPosterUrl: string | null;
+  aiPosterFacts: string;
+  skipBannerGeneration: boolean;
 }
 
 type DotdAction =
@@ -79,6 +87,9 @@ const initialState: DotdWizardState = {
   originalImageFile: null,
   bannerPlacement: 'auto',
   clientDedupKey: '',
+  aiPosterUrl: null,
+  aiPosterFacts: '',
+  skipBannerGeneration: false,
 };
 
 function dotdReducer(state: DotdWizardState, action: DotdAction): DotdWizardState {
@@ -102,13 +113,19 @@ function dotdReducer(state: DotdWizardState, action: DotdAction): DotdWizardStat
 }
 
 // --- Step sequences ---
-type StepKind = 'store' | 'template' | 'image' | 'freeGifts' | 'heading' | 'offer' | 'description' | 'badges' | 'bannerPlacement' | 'date' | 'review';
+type StepKind = 'store' | 'template' | 'image' | 'freeGifts' | 'heading' | 'offer' | 'description' | 'badges' | 'bannerPlacement' | 'date' | 'aiPoster' | 'review';
 
 const NORMAL_STEPS: StepKind[] = ['store', 'template', 'image', 'heading', 'offer', 'description', 'badges', 'bannerPlacement', 'date', 'review'];
 const BUY_GET_FREE_STEPS: StepKind[] = ['store', 'template', 'image', 'freeGifts', 'heading', 'offer', 'description', 'badges', 'bannerPlacement', 'date', 'review'];
 
 const NORMAL_LABELS = ['Store', 'Template', 'Image', 'Heading', 'Offer', 'Description', 'Badges', 'Layout', 'Date', 'Review'];
 const BUY_GET_FREE_LABELS = ['Store', 'Template', 'Image', 'Gifts', 'Heading', 'Offer', 'Description', 'Badges', 'Layout', 'Date', 'Review'];
+
+// "Create with AI" (as in CampaignWizard): no template, badges or banner layout — the AI designs the whole poster.
+const AI_STEPS: StepKind[] = ['store', 'image', 'heading', 'offer', 'description', 'date', 'aiPoster', 'review'];
+const AI_LABELS = ['Store', 'Photos', 'Heading', 'Offer', 'Description', 'Date', 'Poster', 'Review'];
+const posterFacts = (st: { dealHeading: string; offerValue: string; description: string; dealDate: string }) =>
+  [st.dealHeading, st.offerValue, st.description, st.dealDate].map((v) => (v || '').trim()).join('|');
 
 // --- Component ---
 interface DotdWizardProps {
@@ -136,10 +153,13 @@ export const DotdWizard: React.FC<DotdWizardProps> = ({ user, setView, theme }) 
 
   // "Buy & Get Free Gift" mode
   const [isBuyGetFreeMode, setIsBuyGetFreeMode] = useState(false);
+  // "Create with AI" mode — chosen on the New Deal of the Day chooser.
+  const [isAiMode, setIsAiMode] = useState<boolean>(() => readWizardAiMode('dotd'));
+  useEffect(() => { clearWizardAiMode('dotd'); }, []);
 
   // Dynamic step sequence
-  const steps = useMemo(() => isBuyGetFreeMode ? BUY_GET_FREE_STEPS : NORMAL_STEPS, [isBuyGetFreeMode]);
-  const stepLabels = useMemo(() => isBuyGetFreeMode ? BUY_GET_FREE_LABELS : NORMAL_LABELS, [isBuyGetFreeMode]);
+  const steps = useMemo(() => isAiMode ? AI_STEPS : isBuyGetFreeMode ? BUY_GET_FREE_STEPS : NORMAL_STEPS, [isAiMode, isBuyGetFreeMode]);
+  const stepLabels = useMemo(() => isAiMode ? AI_LABELS : isBuyGetFreeMode ? BUY_GET_FREE_LABELS : NORMAL_LABELS, [isAiMode, isBuyGetFreeMode]);
   const totalSteps = steps.length;
 
   // Build edit step map for StepDotdReview
@@ -265,11 +285,12 @@ export const DotdWizard: React.FC<DotdWizardProps> = ({ user, setView, theme }) 
           if (draft && draft.dealHeading !== undefined) {
             const wasBuyGetFree = draft._isBuyGetFreeMode || (draft.freeGifts && draft.freeGifts.some((g: any) => g.imageUrl || g.name));
             if (wasBuyGetFree) setIsBuyGetFreeMode(true);
+            setIsAiMode(!!draft._isAiMode);
             dispatch({ type: 'RESTORE_DRAFT', draft });
             const savedStep = localStorage.getItem(DRAFT_KEY + '_step');
             if (savedStep) {
               const step = parseInt(savedStep);
-              const maxSteps = wasBuyGetFree ? BUY_GET_FREE_STEPS.length : NORMAL_STEPS.length;
+              const maxSteps = draft._isAiMode ? AI_STEPS.length : wasBuyGetFree ? BUY_GET_FREE_STEPS.length : NORMAL_STEPS.length;
               if (step >= 0 && step < maxSteps) setCurrentStep(step);
             }
             console.log('[DotdWizard] Draft restored from localStorage, buyGetFreeMode:', wasBuyGetFree);
@@ -283,13 +304,15 @@ export const DotdWizard: React.FC<DotdWizardProps> = ({ user, setView, theme }) 
     if (!resumePromptDraft) return;
     const d = resumePromptDraft;
     if (d.is_buy_get_free) setIsBuyGetFreeMode(true);
+    const resumeAi = !!d.payload?._isAiMode;
+    setIsAiMode(resumeAi);
     const draftPayload: Partial<DotdWizardState> = {
       ...d.payload,
       existingThumbnail: d.cover_image_url || d.payload?.existingThumbnail || null,
       additionalImageUrls: d.additional_image_urls.length > 0 ? d.additional_image_urls : (d.payload?.additionalImageUrls || []),
     };
     dispatch({ type: 'RESTORE_DRAFT', draft: draftPayload });
-    const maxSteps = d.is_buy_get_free ? BUY_GET_FREE_STEPS.length : NORMAL_STEPS.length;
+    const maxSteps = resumeAi ? AI_STEPS.length : d.is_buy_get_free ? BUY_GET_FREE_STEPS.length : NORMAL_STEPS.length;
     setCurrentStep(Math.min(Math.max(d.current_step, 0), maxSteps - 1));
     setResumePromptDraft(null);
   }, [resumePromptDraft]);
@@ -325,7 +348,7 @@ export const DotdWizard: React.FC<DotdWizardProps> = ({ user, setView, theme }) 
       const serializableGifts = state.freeGifts.map(g => ({
         imageFile: null, imageUrl: g.imageUrl, name: g.name,
       }));
-      const serializableState = { ...serializable, freeGifts: serializableGifts, _isBuyGetFreeMode: isBuyGetFreeMode };
+      const serializableState = { ...serializable, freeGifts: serializableGifts, _isBuyGetFreeMode: isBuyGetFreeMode, _isAiMode: isAiMode };
       localStorage.setItem(DRAFT_KEY, JSON.stringify(serializableState));
       localStorage.setItem(DRAFT_KEY + '_step', String(currentStep));
 
@@ -340,7 +363,7 @@ export const DotdWizard: React.FC<DotdWizardProps> = ({ user, setView, theme }) 
         free_gift_image_urls: giftUrls,
       });
     } catch {}
-  }, [DRAFT_KEY, state, currentStep, isBuyGetFreeMode]);
+  }, [DRAFT_KEY, state, currentStep, isBuyGetFreeMode, isAiMode]);
 
   // Navigation
   const goToStep = (newStep: number) => {
@@ -363,6 +386,12 @@ export const DotdWizard: React.FC<DotdWizardProps> = ({ user, setView, theme }) 
     setModerationAlert(null);
     saveDraft();
     if (returnToReview) {
+      // AI deal: if the merchant changed details the poster shows, design the poster again first.
+      const coverIsPoster = !state.selectedImageFile && state.existingThumbnail === state.aiPosterUrl;
+      if (isAiMode && state.aiPosterUrl && steps[currentStep] !== 'aiPoster' && (posterFacts(state) !== state.aiPosterFacts || !coverIsPoster)) {
+        goToStep(steps.indexOf('aiPoster'));
+        return;
+      }
       setReturnToReview(false);
       goToStep(totalSteps - 1);
       return;
@@ -701,6 +730,64 @@ export const DotdWizard: React.FC<DotdWizardProps> = ({ user, setView, theme }) 
             theme={theme}
           />
         );
+      case 'aiPoster': {
+        // Same as regular deals: the merchant's own photos (never the poster itself) are the AI's reference images.
+        const cover = state.selectedImageFile || state.existingThumbnail;
+        const photos = [
+          ...(cover && cover !== state.aiPosterUrl ? [cover] : []),
+          ...state.additionalImageUrls,
+          ...state.additionalImageFiles,
+        ] as (File | string)[];
+        const coverIsPoster = !state.selectedImageFile && !!state.aiPosterUrl && state.existingThumbnail === state.aiPosterUrl;
+        const upToDate = coverIsPoster && posterFacts(state) === state.aiPosterFacts;
+        return (
+          <StepAiPoster
+            key={upToDate ? 'kept' : state.aiPosterFacts || 'new'}
+            merchantId={user.id}
+            storeId={state.selectedStoreId}
+            heading={state.dealHeading}
+            offer={state.offerValue}
+            description={state.description}
+            startDate={state.dealDate}
+            endDate={state.dealDate}
+            dealDate={state.dealDate}
+            photos={photos}
+            currentPosterUrl={upToDate ? state.aiPosterUrl : null}
+            onApply={({ url, imageName }) => {
+              // First poster: the merchant's own cover photo moves into the gallery (if there is room),
+              // so shoppers still see the real product next to the poster.
+              if (!coverIsPoster) {
+                const total = 1 + state.additionalImageUrls.length + state.additionalImageFiles.length;
+                if (total < 5) {
+                  const shift = (at: number) => {
+                    const o: Record<number, { discountPct: string; offerPrice: string }> = {};
+                    for (const [k, v] of Object.entries(state.imagePriceOverlays || {})) o[Number(k) >= at ? Number(k) + 1 : Number(k)] = v;
+                    return o;
+                  };
+                  if (state.selectedImageFile) {
+                    dispatch({ type: 'SET_FIELD', field: 'imagePriceOverlays', value: shift(1 + state.additionalImageUrls.length) });
+                    dispatch({ type: 'SET_FIELD', field: 'additionalImageFiles', value: [state.selectedImageFile, ...state.additionalImageFiles] });
+                  } else if (state.existingThumbnail) {
+                    dispatch({ type: 'SET_FIELD', field: 'imagePriceOverlays', value: shift(1) });
+                    dispatch({ type: 'SET_FIELD', field: 'additionalImageUrls', value: [state.existingThumbnail, ...state.additionalImageUrls] });
+                  }
+                }
+              }
+              dispatch({ type: 'SET_FIELD', field: 'existingThumbnail', value: url });
+              dispatch({ type: 'SET_FIELD', field: 'existingImageName', value: imageName });
+              dispatch({ type: 'SET_FIELD', field: 'selectedImageFile', value: null });
+              dispatch({ type: 'SET_FIELD', field: 'originalImageFile', value: null });
+              dispatch({ type: 'SET_FIELD', field: 'skipBannerGeneration', value: true });
+              dispatch({ type: 'SET_FIELD', field: 'bannerPlacement', value: 'none' });
+              dispatch({ type: 'SET_FIELD', field: 'aiPosterUrl', value: url });
+              dispatch({ type: 'SET_FIELD', field: 'aiPosterFacts', value: posterFacts(state) });
+            }}
+            onNext={handleNext}
+            onBack={handleBack}
+            theme={theme}
+          />
+        );
+      }
       case 'review':
         return (
           <StepDotdReview

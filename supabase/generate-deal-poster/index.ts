@@ -270,7 +270,8 @@ Deno.serve(async (req) => {
       description: clean(body.description, 500),
       validity: (() => {
         const a = fmtDate(String(body.start_date || '')), b = fmtDate(String(body.end_date || ''));
-        return a && b ? `Valid ${a} – ${b}` : b ? `Valid till ${b}` : '';
+        // one-day deals (Deal of the Day: start = end) say "Only on <date>"
+        return a && b ? (a === b ? `Only on ${a}` : `Valid ${a} – ${b}`) : b ? `Valid till ${b}` : '';
       })(),
       hasLogo: false, photoCount: 0,
       style: clean(body.style, 200),

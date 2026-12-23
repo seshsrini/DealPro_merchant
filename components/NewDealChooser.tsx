@@ -7,9 +7,11 @@ interface NewDealChooserProps {
   onClose: () => void;
   onChoose: (mode: 'ai' | 'manual') => void;
   theme: 'light' | 'dark';
+  /** Deal of the Day uses the same chooser with its own title. */
+  dotd?: boolean;
 }
 
-export const NewDealChooser: React.FC<NewDealChooserProps> = ({ open, onClose, onChoose, theme }) => {
+export const NewDealChooser: React.FC<NewDealChooserProps> = ({ open, onClose, onChoose, theme, dotd }) => {
   if (!open) return null;
   const isDark = theme === 'dark';
   return (
@@ -19,7 +21,7 @@ export const NewDealChooser: React.FC<NewDealChooserProps> = ({ open, onClose, o
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-1">
-          <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>New Deal</h3>
+          <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{dotd ? 'New Deal of the Day' : 'New Deal'}</h3>
           <button onClick={onClose} className={`w-9 h-9 rounded-xl flex items-center justify-center ${isDark ? 'hover:bg-slate-800' : 'hover:bg-slate-100'}`}>
             <X className={`w-5 h-5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`} />
           </button>

@@ -15,6 +15,8 @@ interface StepAiPosterProps {
   description: string;
   startDate: string;
   endDate: string;
+  /** Deal of the Day: its one date (the poster then says "Only on <date>"). */
+  dealDate?: string;
   /** The merchant's own product photos (Files or uploaded URLs), the AI's reference images. */
   photos: (File | string)[];
   /** URL of the poster already chosen for this deal, if any. */
@@ -37,7 +39,7 @@ const WAIT_LINES = [
 ];
 
 export const StepAiPoster: React.FC<StepAiPosterProps> = ({
-  merchantId, storeId, heading, offer, description, startDate, endDate, photos,
+  merchantId, storeId, heading, offer, description, startDate, endDate, dealDate, photos,
   currentPosterUrl, onApply, onNext, onBack, theme,
 }) => {
   const isDark = theme === 'dark';
@@ -65,7 +67,7 @@ export const StepAiPoster: React.FC<StepAiPosterProps> = ({
     setError(null);
     try {
       const r = await generateDealPoster({
-        storeId, heading, offer, description, startDate, endDate, photos, style: style.trim(), another,
+        storeId, heading, offer, description, startDate, endDate, dealDate, photos, style: style.trim(), another,
       });
       setOptions((o) => { const n = [...o, { image: r.image, checked: r.checked }].slice(-4); setSelected(n.length - 1); return n; });
     } catch (e: any) {
