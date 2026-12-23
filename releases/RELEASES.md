@@ -20,6 +20,42 @@ timestamp. Both are therefore unique and monotonic per build.
 
 ---
 
+## 2026.12.23.0914 — versionCode 1798035272
+
+| | |
+|---|---|
+| File | `dealfynd-merchant-PROD-2026.12.23.0914-vc1798035272.aab` |
+| SHA-256 | `24ff93016bcb3b82356e31da3235c443380ba19fb0f4b0561dc3c571c335bb44` |
+| Size | 26,097,377 bytes |
+| targetSdk / minSdk | 36 / 24 |
+| Signing key | `CN=DealPro` release key (jarsigner verified) |
+| Backend | PROD Supabase `trrinhrajmsnkjnwtncz` only |
+| Commit | `a7bb697` |
+| Play status | pending upload |
+
+Everything in `2026.12.07.1819` plus (tested on DEV first):
+
+- **Create with AI.** New Deal opens a chooser: *Create with AI* or *Create Manually* (the
+  existing wizard). The AI path asks for store, photos, heading, offer, description and dates,
+  then designs a ready-to-post square poster (Gemini image model, the merchant's own photos and
+  logo as references). A second AI pass proof-reads every word and number against the details
+  and rejects invented text (up to 3 tries); if it can't confirm the text, the merchant is told
+  to check it. Up to 4 designs per visit, with an optional style wish. The chosen poster becomes
+  the cover and the merchant's own photo moves into the gallery; no banner is painted over it.
+  Changing the details from Review sends the merchant back to redesign the poster.
+- **Deal of the Day: Create with AI** too, the same way, with its single date ("Only on
+  26 Dec 2026" on the poster).
+- Server: edge function `generate-deal-poster` deployed to PROD on 2026-12-23 (uses the
+  existing `GEMINI_API_KEY` secret; rough cap of 25 posters a day per merchant).
+
+Play "What's new":
+
+```
+• New: Create with AI — add your photos and offer, and AI designs a ready-to-post poster for your deal.
+• Create with AI works for Deal of the Day too.
+• Small fixes and improvements.
+```
+
 ## 2026.12.07.1819 — versionCode 1796685550
 
 | | |
